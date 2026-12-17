@@ -54,7 +54,7 @@ function sheet_(key) {
   if (!sh) {
     sh = ss.insertSheet(conf.title);
     sh.getRange(1, 1, 1, conf.cols.length).setValues([conf.cols.map(label_)]).setFontWeight('bold');
-    sh.setFrozenRow(1);
+    sh.setFrozenRows(1);
     if (conf.cols.indexOf('show') >= 0) {
       var c = conf.cols.indexOf('show') + 1;
       sh.getRange(2, c, 1000, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['да', 'нет'], true).setAllowInvalid(true).build());
