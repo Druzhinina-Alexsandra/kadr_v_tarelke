@@ -535,3 +535,5 @@ dialog.modal::backdrop{background:rgba(33,1,0,.6)}
 .kid-card>b{display:block;font:700 17px var(--f-head);margin-bottom:8px;color:var(--ink)}
 #kids-no.flash{animation:kflash 1.2s ease 2}
 @keyframes kflash{50%{box-shadow:0 0 0 4px rgba(230,163,65,.7)}}
+
+.rev-a{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(230,163,65,.12);border-radius:0 8px 8px 0}
