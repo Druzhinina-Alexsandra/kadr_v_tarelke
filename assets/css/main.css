@@ -489,3 +489,5 @@ dialog.modal::backdrop{background:rgba(33,1,0,.6)}
 @media (max-width:560px){.seg{display:flex;flex-direction:column;border-radius:22px;width:100%;max-width:100%}.seg span{justify-content:center;padding:6px 12px}}
 .cert-top{grid-template-columns:minmax(0,1fr)}.cert-top>*{min-width:0;max-width:100%}
 @media (max-width:560px){.cert-switch.seg{flex-direction:column;flex-wrap:nowrap;width:100%;gap:2px}.seg label{width:100%}.seg span{white-space:normal;text-align:center}}
+.map-embed{position:relative;width:100%;height:clamp(280px,42vw,420px);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#efe2c6}
+.map-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
