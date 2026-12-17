@@ -528,3 +528,10 @@ dialog.modal::backdrop{background:rgba(33,1,0,.6)}
 #ev-tip.on{opacity:1}
 .plan-list{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:4px;max-width:640px;margin-inline:auto}
 .mo-detail .plan-list li{font-size:15px}
+
+.kids-zone{margin-top:30px}
+.kids-zone:empty{margin:0}
+.kid-card{border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.4);padding:12px 16px 4px;margin:0 0 14px}
+.kid-card>b{display:block;font:700 17px var(--f-head);margin-bottom:8px;color:var(--ink)}
+#kids-no.flash{animation:kflash 1.2s ease 2}
+@keyframes kflash{50%{box-shadow:0 0 0 4px rgba(230,163,65,.7)}}

@@ -110,11 +110,11 @@
 .xmas .acc-i:nth-child(6n+4){--bc:#6FA06A}
 .xmas .acc-i:nth-child(6n+5){--bc:#B26AC4}
 .xmas .acc-i:nth-child(6n){--bc:#F08A5D}
-.xmas .acc-i button::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;font-size:0;
-  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85) 0 9%,transparent 22%),radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--bc) 75%,#fff) 0,var(--bc) 60%,color-mix(in srgb,var(--bc) 60%,#210100) 100%);
-  box-shadow:0 0 7px 1px var(--bc);animation:xm-bg 3s ease-in-out infinite;animation-delay:calc(var(--n,0)*-.6s);transition:transform .25s}
-.xmas .acc-i:nth-child(2n)  button::after{animation-delay:-1s}
-.xmas .acc-i:nth-child(3n)  button::after{animation-delay:-2s}
-.xmas .acc-i button[aria-expanded="true"]::after{transform:scale(1.18);outline:2px solid var(--gold);outline-offset:2px}
-@keyframes xm-bg{0%,100%{box-shadow:0 0 5px 0 color-mix(in srgb,var(--bc) 70%,transparent)}50%{box-shadow:0 0 15px 4px var(--bc)}}
-@media (prefers-reduced-motion:reduce){.xmas .acc-i button::after,.xmas .film::after{animation:none!important}}
+.xmas .acc-i button .xm-ball~*{}
+.xmas .acc-i button:has(.xm-ball)::after{content:none}
+.xm-ball{flex:none;width:36px;height:46px;display:block;overflow:visible;margin:-6px -2px -6px 0;filter:drop-shadow(0 0 4px var(--bc));animation:xm-bg 3s ease-in-out infinite;transition:transform .25s;transform-origin:50% 8%}
+.xmas .acc-i:nth-child(2n) .xm-ball{animation-delay:-1s}
+.xmas .acc-i:nth-child(3n) .xm-ball{animation-delay:-2s}
+.xmas .acc-i button[aria-expanded="true"] .xm-ball{transform:scale(1.15) rotate(-6deg)}
+@keyframes xm-bg{0%,100%{filter:drop-shadow(0 0 3px var(--bc))}50%{filter:drop-shadow(0 0 11px var(--bc)) drop-shadow(0 0 3px var(--bc))}}
+@media (prefers-reduced-motion:reduce){.xm-ball,.xmas .film::after{animation:none!important}}

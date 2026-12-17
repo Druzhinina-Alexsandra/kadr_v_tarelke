@@ -87,7 +87,12 @@
     <div class="tk"><div><b>Взрослые</b><small>с 13 лет — только взрослый билет</small></div><div class="stepper"><button type="button" data-c="a-" aria-label="Меньше взрослых">−</button><output id="c-a">0</output><button type="button" data-c="a+" aria-label="Больше взрослых">+</button></div></div>
     <div class="tk"><div><b>Дети до 12 лет включительно</b><small>детский билет −25%</small></div><div class="stepper"><button type="button" data-c="c-" aria-label="Меньше детей">−</button><output id="c-c">0</output><button type="button" data-c="c+" aria-label="Больше детей">+</button></div></div>
   </div>
-  <p class="plate warn" id="kids-no" hidden style="margin:8px 0 0">Этот фильм имеет маркировку выше 12+, поэтому детей за стол брать нельзя. Выберите другой фильм или оформите всех гостей как взрослых.</p>
+  <p class="plate warn" id="kids-no" hidden style="margin:8px 0 0"></p>
+  <label class="field ic-inp"><span>Фамилия, имя, первая буква отчества *</span><svg><use href="#i-user"/></svg><input class="inp" name="fio" placeholder="Фамилия, имя, первая буква отчества*" required autocomplete="name" aria-describedby="fio-h"><span class="msg-err">Укажите фамилию и имя, затем первую букву отчества (например: Иванов Иван П.)</span></label>
+  <label class="field ic-inp"><span>Телефон *</span><svg><use href="#i-phone"/></svg><input class="inp" name="phone" type="tel" placeholder="Телефон*" required autocomplete="tel" inputmode="tel"><span class="msg-err">Проверьте номер телефона: +7 и 10 цифр</span></label>
+  <label class="field ic-inp"><span>Почта *</span><svg><use href="#i-mail"/></svg><input class="inp" name="email" type="email" placeholder="Почта*" required autocomplete="email"><span class="msg-err">Проверьте адрес почты</span></label>
+  <label class="field ic-inp"><span>Дата рождения (ДД.ММ.ГГГГ) *</span><svg><use href="#i-cal"/></svg><input class="inp" name="birth" placeholder="Дата рождения (ДД.ММ.ГГГГ)*" required inputmode="numeric" autocomplete="bday" maxlength="10"><span class="msg-err">Укажите существующую дату в формате ДД.ММ.ГГГГ, не в будущем</span></label>
+  <div class="kids-zone">
   <div id="kids" class="kids" hidden></div>
   <div id="alone" class="plate" hidden>
     <p style="margin:0 0 8px"><b>Дети без взрослого за столом.</b> Дети от 10 лет включительно могут быть за столом без взрослого, но родитель или законный представитель обязан привезти и забрать ребёнка и оставить свои контакты.</p>
@@ -98,10 +103,7 @@
     </div>
     <label class="chk"><input type="checkbox" name="parent_ok"><span>Подтверждаю: родитель привезёт детей к началу вечера и заберёт после его окончания</span></label>
   </div>
-  <label class="field ic-inp"><span>Фамилия, имя, первая буква отчества *</span><svg><use href="#i-user"/></svg><input class="inp" name="fio" placeholder="Фамилия, имя, первая буква отчества*" required autocomplete="name" aria-describedby="fio-h"><span class="msg-err">Укажите фамилию и имя, затем первую букву отчества (например: Иванов Иван П.)</span></label>
-  <label class="field ic-inp"><span>Телефон *</span><svg><use href="#i-phone"/></svg><input class="inp" name="phone" type="tel" placeholder="Телефон*" required autocomplete="tel" inputmode="tel"><span class="msg-err">Проверьте номер телефона: +7 и 10 цифр</span></label>
-  <label class="field ic-inp"><span>Почта *</span><svg><use href="#i-mail"/></svg><input class="inp" name="email" type="email" placeholder="Почта*" required autocomplete="email"><span class="msg-err">Проверьте адрес почты</span></label>
-  <label class="field ic-inp"><span>Дата рождения (ДД.ММ.ГГГГ) *</span><svg><use href="#i-cal"/></svg><input class="inp" name="birth" placeholder="Дата рождения (ДД.ММ.ГГГГ)*" required inputmode="numeric" autocomplete="bday" maxlength="10"><span class="msg-err">Укажите существующую дату в формате ДД.ММ.ГГГГ, не в будущем</span></label>
+  </div>
   <label class="chk"><input type="checkbox" name="adjust" id="adjust"><span>Нужны корректировки блюд</span></label>
   <label class="field" id="adjust-box" hidden><span style="position:static;width:auto;height:auto;clip:auto">Какие ингредиенты не добавлять и на сколько персон</span><textarea class="inp" name="adjust_text" placeholder="Например: без орехов, на 2 персоны. Причину и диагнозы указывать не нужно."></textarea></label>
   <fieldset style="border:0;padding:0;margin:8px 0" aria-describedby="rem-err">

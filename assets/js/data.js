@@ -8,8 +8,8 @@ window.KADR_DATA = (function () {
     { id: "dom2", name: "Один дома 2", min: 119, age: 0 },
     { id: "ch", name: "Чарли и шоколадная фабрика", min: 100, age: 18 },
     { id: "xm", name: "Рождественская история (2009)", min: 91, age: 12 },
-    { id: "el", name: "Ёлки", min: 90, age: 12 },
-    { id: "gr", name: "Гринч — похититель Рождества (2000)", min: 104, age: 12 },
+    { id: "el", name: "Ёлки", min: 90, age: 12, kidMin: 9 },
+    { id: "gr", name: "Гринч — похититель Рождества (2000)", min: 104, age: 12, kidMin: 9 },
     { id: "ed", name: "Эдвард руки-ножницы", min: 105, age: 16 },
     { id: "ir", name: "Ирония судьбы, или С лёгким паром!", min: 184, age: 12 }
   ];

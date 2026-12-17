@@ -205,6 +205,42 @@
     sv("path", { d: "M215 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z", fill: C.butter, class: "xm-tw", style: "animation-delay:-1.3s" }, s);
     return s;
   }
+  /* ёлочные шары с рисунком вместо плюсиков в вопросах (цвет и свечение задаёт --bc в CSS) */
+  function ball(i) {
+    const s = sv("svg", { viewBox: "0 0 40 52", class: "xm-ball", "aria-hidden": "true" });
+    const id = "bg" + i + "_" + Math.floor(Math.random() * 1e6);
+    const defs = sv("defs", {}, s), cp = sv("clipPath", { id }, defs); sv("circle", { cx: 20, cy: 32, r: 17 }, cp);
+    const rg = sv("radialGradient", { id: id + "r", cx: ".35", cy: ".3", r: ".8" }, defs);
+    sv("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": ".55" }, rg); sv("stop", { offset: ".45", "stop-color": "#fff", "stop-opacity": "0" }, rg); sv("stop", { offset: "1", "stop-color": "#000", "stop-opacity": ".28" }, rg);
+    /* петля и колпачок-держатель */
+    sv("path", { d: "M20 9V6.5a3.6 3.6 0 1 1 3.6 3.6", stroke: C.gold, "stroke-width": "1.6", fill: "none", "stroke-linecap": "round" }, s);
+    sv("rect", { x: 14.5, y: 9, width: 11, height: 7, rx: 1.6, fill: C.gold }, s);
+    sv("path", { d: "M16 11.5h8M16 13.8h8", stroke: "#8a5a10", "stroke-opacity": ".55", "stroke-width": ".9" }, s);
+    sv("circle", { cx: 20, cy: 32, r: 17, style: "fill:var(--bc)" }, s);
+    const g = sv("g", { "clip-path": "url(#" + id + ")", fill: "none", stroke: "#fff", "stroke-opacity": ".92", "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round" }, s);
+    const k = i % 6;
+    if (k === 0) { /* олень */
+      sv("path", { d: "M15 28l-4-7m4 7l-1-6m1 6l-5-2M25 28l4-7m-4 7l1-6m-1 6l5-2", "stroke-width": "1.4" }, g);
+      sv("path", { d: "M14.5 28 20 41l5.5-13q-5.5-2.6-11 0z", fill: "#fff", "fill-opacity": ".92", stroke: "none" }, g);
+      sv("circle", { cx: 20, cy: 40, r: 2.3, fill: "#C4322A", stroke: "none" }, g);
+      sv("circle", { cx: 17.5, cy: 31.5, r: 1, fill: "#210100", stroke: "none" }, g); sv("circle", { cx: 22.5, cy: 31.5, r: 1, fill: "#210100", stroke: "none" }, g);
+    } else if (k === 1 || k === 4) { /* точки и кривые линии */
+      [26, 33, 40].forEach((y, r) => sv("path", { d: "M2 " + y + "q4.5-5 9 0t9 0 9 0 9 0", "stroke-opacity": r % 2 ? ".6" : ".95" }, g));
+      [[8, 22], [20, 21], [32, 22], [14, 30], [26, 30], [8, 37], [20, 36], [32, 37], [14, 44], [26, 44]].forEach(([x, y]) => sv("circle", { cx: x, cy: y, r: 1.5, fill: "#fff", stroke: "none" }, g));
+    } else if (k === 2 || k === 5) { /* снежинки */
+      const fl = (cx, cy, r) => { for (let a = 0; a < 3; a++) { const t = a * Math.PI / 3, dx = Math.cos(t) * r, dy = Math.sin(t) * r; sv("path", { d: "M" + (cx - dx).toFixed(1) + " " + (cy - dy).toFixed(1) + "L" + (cx + dx).toFixed(1) + " " + (cy + dy).toFixed(1) }, g);
+        [-1, 1].forEach(sg => { const bx = cx + dx * .62 * sg, by = cy + dy * .62 * sg; sv("path", { d: "M" + bx.toFixed(1) + " " + by.toFixed(1) + "l" + (Math.cos(t + 1) * r * .3 * sg).toFixed(1) + " " + (Math.sin(t + 1) * r * .3 * sg).toFixed(1) + "M" + bx.toFixed(1) + " " + by.toFixed(1) + "l" + (Math.cos(t - 1) * r * .3 * sg).toFixed(1) + " " + (Math.sin(t - 1) * r * .3 * sg).toFixed(1) }, g); }); } };
+      fl(20, 32, k === 2 ? 11 : 8); if (k === 5) { fl(9, 41, 4.5); fl(31, 24, 4.5); }
+    } else { /* ёлочка с шариками */
+      sv("path", { d: "M20 20l-7 9h4l-6 8h18l-6-8h4z", fill: "#fff", "fill-opacity": ".92", stroke: "none" }, g);
+      sv("path", { d: "M20 37v4", stroke: "#fff", "stroke-width": "2" }, g);
+      [[16, 36], [24, 36], [20, 27]].forEach(([x, y], j) => sv("circle", { cx: x, cy: y, r: 1.3, fill: ["#C4322A", C.gold, "#4C7FB8"][j], stroke: "none" }, g));
+    }
+    sv("circle", { cx: 20, cy: 32, r: 17, fill: "url(#" + id + "r)" }, s);
+    sv("path", { d: "M11 26q2-6 8-8", stroke: "#fff", "stroke-opacity": ".7", "stroke-width": "2", "stroke-linecap": "round", fill: "none" }, s);
+    return s;
+  }
+  function balls() { document.querySelectorAll(".acc-i button").forEach((b, i) => { if (!b.querySelector(".xm-ball")) b.appendChild(ball(i)); }); }
   function lay(host, side, o) {
     if (!host || host.querySelector(":scope > .xm-br." + side)) return;
     if (getComputedStyle(host).position === "static") host.style.position = "relative";
@@ -224,7 +260,7 @@
   }
 
   function decorate() {
-    corners();
+    corners(); balls();
     if (innerWidth < 768) return;
     let blocks = Array.from(document.querySelectorAll("main .hero, main .sec"));
     if (!blocks.length) { const m = document.querySelector("main") || document.querySelector(".ticket"); if (m) blocks = [m]; }

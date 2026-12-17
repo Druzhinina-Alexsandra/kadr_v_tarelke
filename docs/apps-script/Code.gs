@@ -1,30 +1,30 @@
 /**
  * Приём анкет сайта «Кадр в тарелке» -> Google Таблица.
- * Развёртывание: Расширения -> Apps Script, вставить код, Развернуть -> Веб-приложение
+ * Установка: откройте таблицу -> Расширения -> Apps Script, ЗАМЕНИТЕ весь код на этот, сохраните.
+ * Затем Развернуть -> Управление развёртываниями -> карандаш -> Версия: «Новая версия» -> Развернуть
  * (выполнять от моего имени; доступ: все). Адрес /exec вписать в assets/js/config.js.
+ * Скрипт должен быть создан из самой таблицы (Расширения -> Apps Script), иначе листы не найдутся.
+ *
+ * Каждая форма пишется на свой лист (booking, feedback, partners, certificate, fix).
+ * Колонки создаются автоматически: новые поля формы добавляются справа.
  */
-var HEADERS = {
-  booking:     ['ts','order','hall','film','date','time','table','seats','guests','adults','children','unit_price','total','fio','phone','email','birth','adjust','adjust_text','remind','botterms','c_pd','c_rules','c_ads','page','site'],
-  certificate: ['ts','pack','from_name','to_name','phone','email','message','consent','page','site'],
-  feedback:    ['ts','kind','rating','name','contact','message','publish','consent','page','site'],
-  fix:         ['ts','order','name','email','phone','consent','page','site'],
-  partners:    ['ts','kind','name','phone','position','about','company','offer','consent','page','site'],
-  other:       ['ts','json']
-};
+var FIRST = ['ts', 'form', 'order'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     var data = JSON.parse(e.postData.contents);
-    var form = HEADERS[data.form] ? data.form : 'other';
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sh = ss.getSheetByName(form) || ss.insertSheet(form);
-    var cols = HEADERS[form];
-    if (sh.getLastRow() === 0) sh.appendRow(cols);
-    var row = form === 'other'
-      ? [new Date(), JSON.stringify(data)]
-      : cols.map(function (c) { return c === 'ts' ? new Date(data.ts || Date.now()) : (data[c] === undefined ? '' : data[c]); });
+    var name = String(data.form || 'other').replace(/[^a-zA-Z0-9_]/g, '') || 'other';
+    var ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+    var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    data.ts = new Date(data.ts || Date.now());
+    var lastCol = sh.getLastColumn();
+    var head = lastCol ? sh.getRange(1, 1, 1, lastCol).getValues()[0].map(String) : [];
+    if (!head.length) head = FIRST.slice();
+    Object.keys(data).forEach(function (k) { if (head.indexOf(k) < 0) head.push(k); });
+    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
+    var row = head.map(function (c) { var v = data[c]; return v === undefined || v === null ? '' : v; });
     sh.appendRow(row);
     return ContentService.createTextOutput('ok');
   } finally {
