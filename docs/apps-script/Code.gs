@@ -8,6 +8,9 @@
  * Каждая форма пишется на свой лист (booking, feedback, partners, certificate, fix).
  * Колонки создаются автоматически: новые поля формы добавляются справа.
  */
+/* Если скрипт создан НЕ из таблицы (на script.google.com), впишите сюда ID таблицы:
+   это часть адреса таблицы между /d/ и /edit. Если создан из таблицы, оставьте пустым. */
+var SHEET_ID = '';
 var FIRST = ['ts', 'form', 'order'];
 
 function doPost(e) {
@@ -16,7 +19,7 @@ function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
     var name = String(data.form || 'other').replace(/[^a-zA-Z0-9_]/g, '') || 'other';
-    var ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+    var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(name) || ss.insertSheet(name);
     data.ts = new Date(data.ts || Date.now());
     var lastCol = sh.getLastColumn();
