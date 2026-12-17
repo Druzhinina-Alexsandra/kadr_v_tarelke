@@ -1,0 +1,32 @@
+<div class="stitle"><svg class="spark"><use href="#i-spark"/></svg><h1 style="font-size:clamp(30px,5vw,56px)">Вопросы и обратная связь</h1><svg class="spark"><use href="#i-spark"/></svg></div>
+<div class="two">
+  <div>
+    <div class="acc" data-acc>{{FAQ_MAIN}}</div>
+    <p class="acc-group">Про билет и вечер</p>
+    <div class="acc" data-acc>{{FAQ_MORE}}</div>
+  </div>
+  <div>
+    <section class="blue-plate tk has-label" style="padding-top:38px;margin-top:26px" aria-labelledby="h-fb"><span class="tk-label" style="background:#1C2430"><svg><use href="#i-spark"/></svg><span id="h-fb">Обратная связь</span><svg><use href="#i-spark"/></svg></span>
+      <form id="fb-form" novalidate data-form="feedback">
+        <label class="field"><span>Ваше имя</span><input class="inp" name="name" placeholder="Иван Иванов" required autocomplete="name"><span class="msg-err">Укажите имя</span></label>
+        <label class="field"><span>Контакт</span><input class="inp" name="contact" placeholder="+7 (___) ___-__-__ или почта" required autocomplete="tel"><span class="msg-err">Укажите телефон или почту</span></label>
+        <label class="field"><span>Сообщение</span><textarea class="inp" name="message" placeholder="Напишите нам…" required></textarea><span class="msg-err">Напишите сообщение</span></label>
+        <label class="chk"><input type="checkbox" name="consent" required><span>Я согласен(на) на обработку персональных данных</span></label>
+        <p class="center" style="margin:6px 0 0"><button class="btn" type="submit">Отправить</button></p>
+        <p class="msg-err form-err center" role="alert"></p><p class="demo-note center" data-demo-note></p>
+      </form>
+    </section>
+    <section class="blue-plate tk has-label" style="padding-top:38px;margin-top:34px" aria-labelledby="h-fix"><span class="tk-label" style="background:#1C2430"><svg><use href="#i-spark"/></svg><span id="h-fix">Исправить почту или телефон</span><svg><use href="#i-spark"/></svg></span>
+      <form id="fix-form" novalidate data-form="fix_contacts">
+        <label class="field"><span>Номер заказа</span><input class="inp" name="order" placeholder="например, KT-000000" required><span class="msg-err">Укажите номер заказа из чека</span></label>
+        <label class="field"><span>Имя оформителя</span><input class="inp" name="name" placeholder="Иван Иванов" required><span class="msg-err">Укажите имя</span></label>
+        <label class="field"><span>Электронная почта</span><input class="inp" name="email" type="email" placeholder="example@mail.ru"><span class="msg-err">Проверьте адрес почты</span></label>
+        <label class="field"><span>Новый телефон</span><input class="inp" name="phone" type="tel" placeholder="+7 (___) ___-__-__"><span class="msg-err">Проверьте номер телефона</span></label>
+        <label class="chk"><input type="checkbox" name="consent" required><span>Я согласен(на) на обработку персональных данных</span></label>
+        <p class="center" style="margin:6px 0 0"><button class="btn" type="submit">Сохранить</button></p>
+        <p class="msg-err form-err center" role="alert"></p><p class="demo-note center" data-demo-note></p>
+      </form>
+    </section>
+  </div>
+</div>
+<div class="center" style="margin-top:34px"><a class="chat-btn" href="coming-soon.html"><svg class="pulse" aria-hidden="true"><use href="#i-chat"/></svg>Чат поддержки</a><p class="note" style="margin:10px auto 0">Если не пришёл билет или напоминание — напишите в чат. В прототипе чат ведёт на страницу «Сайт в разработке».</p></div>

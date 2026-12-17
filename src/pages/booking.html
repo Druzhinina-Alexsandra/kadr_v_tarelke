@@ -1,0 +1,34 @@
+<div class="order-bar">
+  <a class="back" href="index.html#booking">← Назад</a>
+  <div class="order-sum" id="order-sum"><span id="os-text">Бронь не выбрана. Выберите вечер на главной странице.</span><a href="index.html#booking">Изменить</a></div>
+</div>
+<div class="stitle"><svg class="spark"><use href="#i-spark"/></svg><h1 class="q-title" style="font-size:clamp(30px,4.6vw,52px);margin:0">Анкета бронирования</h1><svg class="spark"><use href="#i-spark"/></svg></div>
+<p class="q-sub">Пожалуйста, заполните данные для подтверждения брони</p>
+<form class="q-form" id="q-form" novalidate data-form="booking">
+  <div class="compo" id="compo" hidden>
+    <div class="tk"><div><b>Взрослые</b><small>с 13 лет — только взрослый билет</small></div><div class="stepper"><button type="button" data-c="a-" aria-label="Меньше взрослых">−</button><output id="c-a">0</output><button type="button" data-c="a+" aria-label="Больше взрослых">+</button></div></div>
+    <div class="tk"><div><b>Дети до 12 лет включительно</b><small>детский билет −25%</small></div><div class="stepper"><button type="button" data-c="c-" aria-label="Меньше детей">−</button><output id="c-c">0</output><button type="button" data-c="c+" aria-label="Больше детей">+</button></div></div>
+  </div>
+  <label class="field ic-inp"><span>Фамилия, имя, первая буква отчества *</span><svg><use href="#i-user"/></svg><input class="inp" name="fio" placeholder="Фамилия, имя, первая буква отчества*" required autocomplete="name" aria-describedby="fio-h"><span class="msg-err">Укажите фамилию и имя, затем первую букву отчества (например: Иванов Иван П.)</span></label>
+  <label class="field ic-inp"><span>Телефон *</span><svg><use href="#i-phone"/></svg><input class="inp" name="phone" type="tel" placeholder="Телефон*" required autocomplete="tel" inputmode="tel"><span class="msg-err">Проверьте номер телефона: +7 и 10 цифр</span></label>
+  <label class="field ic-inp"><span>Почта *</span><svg><use href="#i-mail"/></svg><input class="inp" name="email" type="email" placeholder="Почта*" required autocomplete="email"><span class="msg-err">Проверьте адрес почты</span></label>
+  <label class="field ic-inp"><span>Дата рождения (ДД.ММ.ГГГГ) *</span><svg><use href="#i-cal"/></svg><input class="inp" name="birth" placeholder="Дата рождения (ДД.ММ.ГГГГ)*" required inputmode="numeric" autocomplete="bday" maxlength="10"><span class="msg-err">Укажите существующую дату в формате ДД.ММ.ГГГГ, не в будущем</span></label>
+  <label class="chk"><input type="checkbox" name="adjust" id="adjust"><span>Нужны корректировки блюд</span></label>
+  <label class="field" id="adjust-box" hidden><span style="position:static;width:auto;height:auto;clip:auto">Какие ингредиенты не добавлять и на сколько персон</span><textarea class="inp" name="adjust_text" placeholder="Например: без орехов, на 2 персоны. Причину и диагнозы указывать не нужно."></textarea></label>
+  <fieldset style="border:0;padding:0;margin:8px 0" aria-describedby="rem-err">
+    <div class="q-row"><b>Как напомнить:</b>
+      <div class="seg" role="radiogroup" aria-label="Как напомнить о событии"><label><input type="radio" name="remind" value="email"><span><svg width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg>Почта</span></label><label><input type="radio" name="remind" value="telegram"><span><svg width="20" height="20" aria-hidden="true"><use href="#i-plane"/></svg>Telegram-бот</span></label></div></div>
+    <p class="msg-err" id="rem-err">Выберите один способ напоминания</p>
+    <div class="plate remind-info" id="info-email" hidden><p style="margin:0 0 8px"><b>Почта:</b> напоминание за 3 дня, без дополнительных рассылок. Билет придёт на почту.</p><p style="margin:0 0 10px">При выборе почты по вопросам и проблемам обращайтесь в чат поддержки на сайте. В чате работают вместе с задачами в заведении четыре сотрудника: IT-специалист, хостес, юрист, управляющий.</p><a class="btn btn--ghost btn--sm" href="coming-soon.html"><svg aria-hidden="true"><use href="#i-chat"/></svg>Чат поддержки</a></div>
+    <div class="plate remind-info" id="info-tg" hidden><p style="margin:0 0 8px"><b>Telegram-бот:</b> напоминания за 14 дней, за 3 дня и в день события в 10:00 (устаревшие пропускаются). Билет придёт на почту в любом случае.</p><p style="margin:0 0 10px"><a href="coming-soon.html" style="font-size:19px;font-weight:700;color:var(--ink)">Открыть Telegram-бота →</a><br><span class="note">Напишите боту первым — с номера телефона из анкеты.</span></p>
+      <label class="chk"><input type="checkbox" name="botterms"><span>Я прочитал(а) условия пользования ботом: первым нужно написать боту с номера из анкеты</span></label></div>
+  </fieldset>
+  <p class="links-row"><span>Мы также в соцсетях:</span><a href="coming-soon.html">Telegram-канал</a><a href="coming-soon.html">VK-сообщество</a></p>
+  <div class="hr-spark"><svg class="spark"><use href="#i-spark"/></svg></div>
+  <label class="chk"><input type="checkbox" name="c_pd" required><span>Я даю согласие на обработку <a href="coming-soon.html">персональных данных</a></span></label>
+  <label class="chk"><input type="checkbox" name="c_rules" required><span>Согласен с <a href="coming-soon.html">правилами возврата билетов</a> и политикой заведения</span></label>
+  <label class="chk"><input type="checkbox" name="c_ads"><span>Согласен на получение <a href="coming-soon.html">рассылки</a> о сезонных мероприятиях</span></label>
+  <p class="msg-err form-err center" role="alert"></p>
+  <div class="center" style="margin-top:14px"><button class="btn btn--lg" id="q-next" type="submit" disabled aria-disabled="true">Далее {{ARROW}}</button></div>
+  <p class="demo-note center" data-demo-note></p>
+</form>

@@ -1,0 +1,25 @@
+<div class="p-hero">
+  <svg class="clap float" viewBox="0 0 220 190" role="img" aria-label="Кинохлопушка"><g>
+   <path d="M30 80h160v95H30Z" fill="#6A6A2B"/><path d="M30 80h160v18H30Z" fill="#4a4a1b"/>
+   <g transform="rotate(-14 30 80)"><path d="M30 52h160v28H30Z" fill="#4a4a1b"/><path d="M48 52l22 28M84 52l22 28M120 52l22 28M156 52l22 28" stroke="#FBF3E3" stroke-width="12"/></g>
+   <path d="M60 126h36M124 126h36M60 148h30" stroke="#E6A341" stroke-width="3.500" stroke-linecap="round"/><path class="spin" style="transform-origin:110px 130px" d="m110 112 5.500 11.500 12.500 1.500-9.200 8.700 2.400 12.500-11.200-6.200-11.200 6.200 2.400-12.500-9.200-8.700 12.500-1.500Z" fill="#E6A341"/>
+   <g fill="#E6A341"><path class="spark" d="M12 40l3-9 3 9 9 3-9 3-3 9-3-9-9-3Z"/><path class="spark" d="M204 40l2.500-8 2.500 8 8 2.500-8 2.500-2.500 8-2.500-8-8-2.500Z"/></g>
+   <g stroke="#E6A341" stroke-width="3" stroke-linecap="round"><path d="M6 100l20 4M10 120l18-2M200 20l-8 18M216 100l-18 4"/></g></g></svg>
+  <div><h1>Работа / Партнёрам</h1><em>Давайте создадим вместе ещё больше вкусных историй!</em></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Тип обращения">
+  <button type="button" role="tab" id="tab-job" aria-selected="true" aria-controls="partner-form"><svg><use href="#i-spark"/></svg><span>Хотите у нас<br>работать?</span><svg><use href="#i-spark"/></svg></button>
+  <button type="button" role="tab" id="tab-partner" aria-selected="false" aria-controls="partner-form" tabindex="-1"><svg><use href="#i-spark"/></svg><span>Есть предложение<br>для нас?</span><svg><use href="#i-spark"/></svg></button>
+</div>
+<form class="pform tk" id="partner-form" role="tabpanel" aria-labelledby="tab-job" novalidate data-form="job">
+  <div class="row2">
+    <label class="field ic-inp"><span>Ваше имя *</span><svg><use href="#i-user"/></svg><input class="inp" name="name" placeholder="Ваше имя *" required autocomplete="name"><span class="msg-err">Укажите имя</span></label>
+    <label class="field ic-inp"><span>Телефон *</span><svg><use href="#i-phone"/></svg><input class="inp" name="phone" type="tel" placeholder="Телефон *" required autocomplete="tel"><span class="msg-err">Проверьте номер телефона</span></label>
+    <label class="field ic-inp"><span id="org-l">Должность *</span><svg><use href="#i-brief"/></svg><input class="inp" name="position" id="f-pos" placeholder="Должность или организация *" required><span class="msg-err">Заполните поле</span></label>
+    <label class="field ic-inp"><span>Ваше сообщение *</span><svg><use href="#i-chat"/></svg><textarea class="inp" name="message" placeholder="Ваше сообщение *" required style="min-height:100px"></textarea><span class="msg-err">Напишите сообщение</span></label>
+  </div>
+  <label class="chk"><input type="checkbox" name="consent" required><span>Я согласен на обработку моих <a href="coming-soon.html">персональных данных</a> *</span></label>
+  <input type="hidden" name="kind" value="job">
+  <div class="center"><button class="btn btn--gold btn--lg" type="submit">Отправить {{ARROW}}</button></div>
+  <p class="msg-err form-err center" role="alert"></p><p class="demo-note center" data-demo-note></p>
+</form>
