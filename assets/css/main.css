@@ -491,3 +491,11 @@ dialog.modal::backdrop{background:rgba(33,1,0,.6)}
 @media (max-width:560px){.cert-switch.seg{flex-direction:column;flex-wrap:nowrap;width:100%;gap:2px}.seg label{width:100%}.seg span{white-space:normal;text-align:center}}
 .map-embed{position:relative;width:100%;height:clamp(280px,42vw,420px);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#efe2c6}
 .map-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* Курсор: вилка, при нажатии нож. Только для мыши; на сенсорных экранах не используется. */
+@media (hover:hover) and (pointer:fine){
+  html,body,a,button,label,summary,select,input[type=checkbox],input[type=radio],input[type=submit],[role=button],.flip,.day,.film,.hall,.chip,.tbl{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22rotate%28-35 16 16%29%22 fill=%22%236E1015%22 stroke=%22%23FBF3E3%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10.5 2v8.5c0 2.2 1.6 3.4 3.5 3.6V29a2 2 0 0 0 4 0V14.1c1.9-.2 3.5-1.4 3.5-3.6V2h-1.8v7.2h-1.2V2h-1.8v7.2h-1.2V2h-1.8v7.2h-1.2V2z%22/%3E%3C/g%3E%3C/svg%3E") 8 4,default}
+  input[type=text],input[type=tel],input[type=email],textarea{cursor:text}
+  html:active,body:active,a:active,button:active,label:active,summary:active,select:active,[role=button]:active,.flip:active,.day:active,.film:active,.hall:active,.chip:active,.tbl:active{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22rotate%28-35 16 16%29%22 fill=%22%236E1015%22 stroke=%22%23FBF3E3%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 2c4 3 5.5 8 5.5 13.5H18V29a2 2 0 0 1-4 0V15.5h-.1C13.9 9 14.5 4.5 16 2z%22/%3E%3C/g%3E%3C/svg%3E") 8 4,default}
+  button:disabled,[aria-disabled=true]{cursor:not-allowed}
+}
