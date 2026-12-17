@@ -499,3 +499,12 @@ dialog.modal::backdrop{background:rgba(33,1,0,.6)}
   html:active,body:active,a:active,button:active,label:active,summary:active,select:active,[role=button]:active,.flip:active,.day:active,.film:active,.hall:active,.chip:active,.tbl:active{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22rotate%28-35 16 16%29%22 fill=%22%236E1015%22 stroke=%22%23FBF3E3%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 2c4 3 5.5 8 5.5 13.5H18V29a2 2 0 0 1-4 0V15.5h-.1C13.9 9 14.5 4.5 16 2z%22/%3E%3C/g%3E%3C/svg%3E") 8 4,default}
   button:disabled,[aria-disabled=true]{cursor:not-allowed}
 }
+
+.reviews{background:var(--paper-2);border:1.5px solid var(--line);border-radius:16px;padding:42px 22px 20px;position:relative}
+.rev-list{display:grid;gap:12px;max-height:420px;overflow:auto}
+.rev{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.55)}
+.rev-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--ink)}
+.rev-stars{color:var(--gold);letter-spacing:2px}
+.rev p{margin:6px 0 4px;overflow-wrap:anywhere}
+.rev-empty{margin:0;text-align:center}
+[hidden]{display:none!important}

@@ -6,7 +6,7 @@
 var HEADERS = {
   booking:     ['ts','order','hall','film','date','time','table','seats','guests','adults','children','unit_price','total','fio','phone','email','birth','adjust','adjust_text','remind','botterms','c_pd','c_rules','c_ads','page','site'],
   certificate: ['ts','pack','from_name','to_name','phone','email','message','consent','page','site'],
-  feedback:    ['ts','name','contact','message','consent','page','site'],
+  feedback:    ['ts','kind','rating','name','contact','message','publish','consent','approved','page','site'],
   fix:         ['ts','order','name','email','phone','consent','page','site'],
   partners:    ['ts','kind','name','phone','position','about','company','offer','consent','page','site'],
   other:       ['ts','json']
@@ -32,4 +32,25 @@ function doPost(e) {
   }
 }
 
-function doGet() { return ContentService.createTextOutput('kadr_v_tarelke form endpoint'); }
+/**
+ * Отзывы для сайта: GET ?action=reviews отдаёт только строки, где в колонке approved стоит «да».
+ * Контакты и согласия наружу не отдаются. Одобряет отзывы человек вручную.
+ */
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'reviews') {
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('feedback');
+    var out = [];
+    if (sh && sh.getLastRow() > 1) {
+      var vals = sh.getDataRange().getValues(), h = vals[0];
+      var ix = function (n) { return h.indexOf(n); };
+      for (var i = vals.length - 1; i >= 1; i--) {
+        var r = vals[i];
+        if (String(r[ix('approved')]).toLowerCase() !== 'да' || r[ix('kind')] !== 'отзыв' || r[ix('publish')] !== 'да') continue;
+        out.push({ name: r[ix('name')], rating: r[ix('rating')], message: r[ix('message')], date: Utilities.formatDate(new Date(r[ix('ts')]), 'Europe/Moscow', 'yyyy-MM-dd') });
+        if (out.length >= 20) break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+  }
+  return ContentService.createTextOutput('kadr_v_tarelke form endpoint');
+}

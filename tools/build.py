@@ -95,7 +95,7 @@ t = (ROOT/"index.html").read_text(encoding="utf-8").replace('<footer class="foot
 
 shell("seasonal.html", "Сезонные предложения — Кадр в тарелке", "Акции, календарь событий и программа лояльности для студентов. Учебный проект «Кадр в тарелке».", "red", "seasonal.html", page("seasonal.html"), ["seasonal.js"], fab="other")
 chat = '<a class="chat-btn chat-fab" href="coming-soon.html" aria-label="Чат поддержки"><svg class="pulse" aria-hidden="true"><use href="#i-chat"/></svg>Чат поддержки</a>'
-shell("faq.html", "Вопросы и обратная связь — Кадр в тарелке", "Ответы на частые вопросы, форма обратной связи и исправление контактов. Учебный проект.", "navy", "faq.html", page("faq.html"), [], extra=chat)
+shell("faq.html", "Вопросы и обратная связь — Кадр в тарелке", "Ответы на частые вопросы, форма обратной связи и исправление контактов. Учебный проект.", "navy", "faq.html", page("faq.html"), ["reviews.js"], extra=chat)
 shell("partners.html", "Работа / Партнёрам — Кадр в тарелке", "Хотите работать с нами или есть предложение? Оставьте заявку. Учебный проект «Кадр в тарелке».", "green", "partners.html", page("partners.html"), ["partners.js"], fab="other")
 qty = "".join(f'<option value="{i}">{i}</option>' for i in range(1, 11))
 shell("certificate.html", "Подарочный сертификат — Кадр в тарелке", "Подарочный сертификат на 2 персоны: как выглядит лицевая и оборотная сторона, пакеты и заявка.", "red", "certificate.html", page("certificate.html").replace("%QTY%", qty), ["certificate.js"], fab="other")
