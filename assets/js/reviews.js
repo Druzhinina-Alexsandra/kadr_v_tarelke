@@ -1,5 +1,5 @@
-/* Отзывы гостей: показываются только проверенные и одобренные записи из таблицы.
-   Источник: KADR_CONFIG.reviewsEndpoint (или formEndpoint) + "?action=reviews". Выдумок нет: без источника список пуст. */
+/* Отзывы гостей: показываются записи из data/reviews.json в репозитории.
+   Публикует и удаляет отзывы владелец репозитория через GitHub (правка файла). Выдумок нет: пустой файл = пустой список. */
 (function () {
   const cfg = window.KADR_CONFIG || {};
   const list = document.getElementById("reviews-list");
@@ -11,10 +11,9 @@
     form.addEventListener("reset", () => setTimeout(upd, 0));
   }
   if (!list) return;
-  const url = cfg.reviewsEndpoint || cfg.formEndpoint;
+  const url = cfg.reviewsFile || "data/reviews.json";
   const empty = txt => { list.innerHTML = ""; const p = document.createElement("p"); p.className = "note rev-empty"; p.textContent = txt; list.appendChild(p); };
-  if (!url) { empty("Пока отзывов нет. Станьте первым."); return; }
-  fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "action=reviews", { method: "GET" })
+  fetch(url, { cache: "no-cache" })
     .then(r => r.json())
     .then(items => {
       if (!Array.isArray(items) || !items.length) { empty("Пока отзывов нет. Станьте первым."); return; }

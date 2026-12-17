@@ -68,7 +68,7 @@
   }
   const PACK_ICON = { clap: "clap", popcorn: "popcorn", reel: "reel" };
   function cards(target, clickable) {
-    target.innerHTML = D.PACKS.map(p => '<article class="tk pkg"><h3>' + p.name + '</h3><div class="sum num">' + num(p.unit * 2) + '</div><svg class="ill" viewBox="0 0 ' + (p.icon === "popcorn" ? "64 80" : p.icon === "reel" ? "48 48" : "64 64") + '" style="color:#8C0902" role="img" aria-label="' + p.name + '"><use href="#i-' + PACK_ICON[p.icon] + '"/></svg><div class="for">на 2 персоны</div>' +
+    target.innerHTML = D.PACKS.map(p => '<article class="tk pkg"><h3>' + p.name + '</h3><div class="sum num">' + num(p.unit * 2) + '</div><svg class="ill" viewBox="0 0 ' + (p.icon === "popcorn" ? "64 80" : p.icon === "reel" ? "48 48" : "64 64") + '" style="color:#8C0902" role="img" aria-label="' + p.name + '"><use href="#i-' + PACK_ICON[p.icon] + '"/></svg><div class="for">на 2 персоны · '+p.hall.toLowerCase()+'</div>' +
       (clickable ? '<button type="button" class="btn btn--ghost btn--sm" style="margin-top:10px" data-pick="' + p.id + '">Показать макет</button>' : "") + '</article>').join("") +
       '<div class="keyring" aria-label="Брелок">+ ' + keyring() + '<span>Акриловый брелок-хлопушка</span><small style="font-weight:400">только к подарочным сертификатам</small></div>';
   }

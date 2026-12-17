@@ -11,8 +11,8 @@
   const bar = $("#os-text");
   function render() {
     if (!okSel) { bar.textContent = "Бронь не выбрана. Выберите вечер на главной странице."; return; }
-    const sum = D.total(f.price, A, C);
-    bar.innerHTML = "Тематический вечер: " + f.name + " · " + D.ruDate(date) + " · " + time + " · " + hall.name + " · стол " + table + " · " + guests + " гост. × " + D.fmt(f.price) + (C ? " (детей: " + C + ", −25%)" : "") + " = <b>" + D.fmt(sum) + "</b>";
+    const sum = D.total(hall.price, A, C);
+    bar.innerHTML = "Тематический вечер: " + f.name + " · " + D.ruDate(date) + " · " + time + " · " + hall.name + " · стол " + table + " · " + guests + " гост. × " + D.fmt(hall.price) + (C ? " (детей: " + C + ", −25%)" : "") + " = <b>" + D.fmt(sum) + "</b>";
     $("#c-a").textContent = A; $("#c-c").textContent = C;
     $('[data-c="a+"]').disabled = C <= 0; $('[data-c="c-"]').disabled = C <= 0;
     $('[data-c="a-"]').disabled = A <= 1; $('[data-c="c+"]').disabled = A <= 1;
@@ -52,7 +52,7 @@
     if (bad || !valid()) { form.querySelector(".err") && form.querySelector(".err").focus(); return; }
     const data = K.formData(form); delete data.website;
     const order = K.orderNo();
-    Object.assign(data, { order, hall: q.get("hall"), film: f.name, date, time, table, seats, guests, adults: A, children: C, unit_price: f.price, total: D.total(f.price, A, C) });
+    Object.assign(data, { order, hall: q.get("hall"), film: f.name, date, time, table, seats, guests, adults: A, children: C, pack: hall.pack, unit_price: hall.price, total: D.total(hall.price, A, C) });
     const b = $("#q-next"); b.disabled = true;
     const res = await K.send("booking", data);
     if (!res.ok) { b.disabled = false; const er = $(".form-err"); er.textContent = "Не удалось отправить анкету. Попробуйте ещё раз."; er.classList.add("show"); return; }

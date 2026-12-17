@@ -10,14 +10,14 @@
   const MONTHS = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
   const hallsEl = $("#halls"), filmsEl = $("#films"), calBox = $("#cal-box"), calGrid = $("#cal-grid"), sessBox = $("#sess-box"), chips = $("#chips"),
     planWrap = $("#plan-wrap"), guestBox = $("#guest-box"), sumEl = $("#summary"), goEl = $("#go"), wl = $("#waitlist");
+  const unit = () => D.HALLS[st.hall].price;
   const filmById = id => D.FILMS.find(f => f.id === id);
 
   function renderHalls() {
-    const prices = D.FILMS.map(f => f.price), lo = Math.min(...prices), hi = Math.max(...prices);
     hallsEl.innerHTML = "";
     Object.entries(D.HALLS).forEach(([k, h]) => {
       const b = document.createElement("button"); b.type = "button"; b.className = "hall"; b.setAttribute("aria-pressed", k === st.hall);
-      b.innerHTML = "<b>" + h.name + "</b><span>" + h.cap + " мест</span><small>от " + D.fmt(lo) + " до " + D.fmt(hi) + " (взрослый)</small>";
+      b.innerHTML = "<b>" + h.name + "</b><span>" + h.cap + " мест · пакет «" + h.pack + "»</span><small>" + D.fmt(h.price) + " с гостя (взрослый)</small>";
       b.onclick = () => { st.hall = k; st.table = null; st.guests = null; renderHalls(); renderPlan(true); update(); };
       hallsEl.appendChild(b);
     });
@@ -27,7 +27,7 @@
     D.FILMS.forEach(f => {
       const b = document.createElement("button"); b.type = "button"; b.className = "film"; b.setAttribute("aria-pressed", st.film === f.id);
       const when = st.film === f.id && st.date ? " — " + D.ruDate(st.date) : "";
-      b.innerHTML = "<span><b>" + f.name + when + "</b><small class='num'>" + (st.film === f.id && st.time ? st.time : f.times.join(" / ")) + "</small></span><span class='price num'>" + D.fmt(f.price) + "<br><small style='font-weight:400'>детский " + D.fmt(f.price * (1 - D.CHILD_DISCOUNT)) + "</small></span>";
+      b.innerHTML = "<span><b>" + f.name + when + "</b><small class='num'>" + f.min + " мин · вечер целиком " + Math.floor(D.slotMin(f) / 60) + " ч " + (D.slotMin(f) % 60) + " мин" + (st.film === f.id && st.time ? " · сеанс " + st.time : "") + "</small></span><span class='price num'>" + D.fmt(unit()) + "<br><small style='font-weight:400'>детский " + D.fmt(unit() * (1 - D.CHILD_DISCOUNT)) + "</small></span>";
       b.onclick = () => { if (st.film !== f.id) { st.film = f.id; st.date = null; st.time = null; st.table = null; st.guests = null; const m = firstShowMonth(f); st.month = m; }
         calBox.hidden = false; renderFilms(); renderCal(); renderChips(); renderPlan(); update(); calBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
       filmsEl.appendChild(b);
@@ -64,7 +64,7 @@
     const f = filmById(st.film);
     st.time = ss.length === 1 ? ss[0] : null;
     if (!full) { const ok = ss.filter(t => D.seatsLeft(st.hall, f.id, iso, t) > 0); if (ok.length === 1) st.time = ok[0]; }
-    if (full) { st.time = null; wl.hidden = false; $("#wl-info").textContent = f.name + ", " + D.ruDate(iso) + ", " + ss.join(" / ") + ", " + D.fmt(f.price) + " — свободных столов нет."; }
+    if (full) { st.time = null; wl.hidden = false; $("#wl-info").textContent = f.name + ", " + D.ruDate(iso) + ", " + ss.join(" / ") + ", " + D.fmt(unit()) + " — свободных столов нет."; }
     else wl.hidden = true;
     renderFilms(); renderCal(); renderChips(); renderPlan(true); update();
   }
@@ -90,7 +90,7 @@
   }
   function drawPlan() {
     const hall = D.HALLS[st.hall], busy = D.busyMap(st.hall, st.film, st.date, st.time);
-    const H = Math.max(...hall.tables.map(t => t[1])) + 80 + 40 + (st.hall === "big" ? 20 : 0);
+    const OFF = 60, H = Math.max(...hall.tables.map(t => t[1])) + OFF + 80 + 40 + (st.hall === "big" ? 20 : 0);
     planWrap.innerHTML = "";
     const s = svg("svg", { viewBox: "0 0 800 " + H, class: "plan", role: "group", "aria-label": "План: " + hall.name });
     const defs = svg("defs", {}, s), p = svg("pattern", { id: "hatch", width: 8, height: 8, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
@@ -100,13 +100,12 @@
     const tx = svg("text", { x: 400, y: 24, "text-anchor": "middle", style: "fill:#fff" }, s); tx.textContent = "экран";
     [[40, 10], [730, 10]].forEach(([x, y]) => { svg("rect", { x, y, width: 30, height: 40, fill: "#d8c9a8", stroke: "#3a2a20" }, s); const t = svg("text", { x: x + 15, y: y + 24, "text-anchor": "middle" }, s); t.textContent = "АС"; });
     [[10, H - 40], [730, H - 40]].forEach(([x, y]) => { svg("rect", { x, y, width: 60, height: 30, fill: "none", stroke: "#3a2a20", "stroke-dasharray": "4 3" }, s); const t = svg("text", { x: x + 30, y: y + 19, "text-anchor": "middle" }, s); t.textContent = "выход"; });
-    hall.tables.forEach(([cx, top, n], i) => {
-      const w = n === 2 ? 80 : n === 3 ? 100 : 120, x = cx - w / 2, num = i + 1, isBusy = busy[i], sel = st.table === num;
+    hall.tables.forEach(([cx, top0, n], i) => {
+      const top = top0 + OFF, w = n === 2 ? 80 : n === 3 ? 108 : 136, x = cx - w / 2, num = i + 1, isBusy = busy[i], sel = st.table === num;
       const g = svg("g", { class: "tbl" + (isBusy ? " busy" : "") + (sel ? " sel" : ""), role: "button", tabindex: isBusy ? -1 : 0, "aria-pressed": sel, "aria-disabled": isBusy, "aria-label": "Стол " + num + ", " + n + " " + (n === 4 ? "места" : n === 2 ? "места" : "места") + ", " + (isBusy ? "занято" : "свободно") }, s);
       svg("rect", { class: "t-body", x, y: top + 14, width: w, height: 52, rx: 0 }, g);
-      const top2 = n === 2 ? 1 : 2, bot = n - top2;
-      const chair = (k, cnt, y) => { for (let j = 0; j < cnt; j++) svg("rect", { class: "t-chair", x: x + (w / (cnt + 1)) * (j + 1) - 11, y, width: 22, height: 11 }, g); };
-      chair(0, top2, top + 1); chair(1, bot, top + 68);
+      /* стулья только с нижней стороны: край стола, обращённый к экрану (верхний), свободен */
+      for (let j = 0; j < n; j++) svg("rect", { class: "t-chair", x: x + (w / (n + 1)) * (j + 1) - 11, y: top + 68, width: 22, height: 11 }, g);
       const t = svg("text", { x: cx, y: top + 45, "text-anchor": "middle" }, g); t.textContent = num;
       if (sel) { const c = svg("text", { x: x + w - 12, y: top + 30, "text-anchor": "middle", style: "fill:#2a1700;font-size:16px" }, g); c.textContent = "✓"; }
       if (!isBusy) {
@@ -131,8 +130,8 @@
       sumEl.innerHTML = "<p class='note' style='margin:0'>Выберите зал, фильм, дату, сеанс, стол и количество гостей.</p>";
       goEl.setAttribute("aria-disabled", "true"); goEl.removeAttribute("href"); return;
     }
-    const sum = f.price * st.guests;
-    sumEl.innerHTML = "<dl><dt>Зал</dt><dd>" + hall.name + "</dd><dt>Фильм</dt><dd>" + f.name + "</dd><dt>Дата и время</dt><dd>" + D.ruDate(st.date) + ", " + st.time + "</dd><dt>Стол</dt><dd>№" + st.table + ", " + t[2] + " места</dd><dt>Гости</dt><dd>" + st.guests + "</dd><div class='tot num'>" + st.guests + " гост. × " + D.fmt(f.price) + " = " + D.fmt(sum) + "</div></dl><p class='child-note'>Детский билет (до 12 лет включительно) дешевле на 25%: состав гостей указывается в анкете.</p>";
+    const sum = unit() * st.guests;
+    sumEl.innerHTML = "<dl><dt>Зал</dt><dd>" + hall.name + " (пакет «" + hall.pack + "»)</dd><dt>Фильм</dt><dd>" + f.name + "</dd><dt>Дата и время</dt><dd>" + D.ruDate(st.date) + ", " + st.time + "</dd><dt>Стол</dt><dd>№" + st.table + ", " + t[2] + " места</dd><dt>Гости</dt><dd>" + st.guests + "</dd><div class='tot num'>" + st.guests + " гост. × " + D.fmt(unit()) + " = " + D.fmt(sum) + "</div></dl><p class='child-note'>Детский билет (до 12 лет включительно) дешевле на 25%: состав гостей указывается в анкете.</p>";
     const q = new URLSearchParams({ hall: st.hall, film: f.id, date: st.date, time: st.time, table: st.table, seats: t[2], guests: st.guests });
     goEl.href = "booking.html?" + q.toString(); goEl.removeAttribute("aria-disabled");
   }
@@ -142,5 +141,12 @@
   $("#g-minus").onclick = () => { st.guests--; update(); };
   $("#g-plus").onclick = () => { st.guests++; update(); };
   goEl.addEventListener("click", e => { if (goEl.getAttribute("aria-disabled") === "true") e.preventDefault(); });
+  /* расписание по дням недели */
+  const weekEl = $("#week");
+  if (weekEl) {
+    const names = { 1: "Понедельник", 2: "Вторник", 3: "Среда", 4: "Четверг", 5: "Пятница", 6: "Суббота", 0: "Воскресенье" };
+    weekEl.innerHTML = "<table><thead><tr><th>День</th><th>Сеансы (начало – конец вечера, затем уборка)</th></tr></thead><tbody>" +
+      [1, 2, 3, 4, 5, 6, 0].map(d => "<tr><th scope='row'>" + names[d] + "</th><td>" + D.daySchedule(d).map(x => "<span class='ws'><b>" + x.start + "</b> " + x.film.name + " <small>до " + x.end + ", уборка до " + x.cleanEnd + "</small></span>").join("") + "</td></tr>").join("") + "</tbody></table>";
+  }
   renderHalls(); renderFilms(); renderPlan(); update();
 })();

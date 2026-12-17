@@ -10,6 +10,8 @@
 <link rel="preload" href="assets/fonts/PlayfairDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Lora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/xmas.css">
+<script src="assets/js/xmas-init.js"></script>
 <meta property="og:title" content="Кадр в тарелке — кино-застолье в Ростове-на-Дону"><meta property="og:description" content="Фильм, ужин и атмосфера — за одну бронь. Учебный проект тематического ресторана «Кадр в тарелке»."><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
 <meta name="robots" content="noindex">
 </head>
@@ -130,8 +132,9 @@
 <section class="sec" id="s3" data-dot="Фильмы и бронирование" aria-labelledby="h-book">
   <span id="booking"></span>
   <div class="stitle"><svg class="spark"><use href="#i-spark"/></svg><h2 id="h-book">Фильмы и бронирование</h2><svg class="spark"><use href="#i-spark"/></svg></div>
-  <p class="note" style="margin-bottom:18px">Прототип: фильмы, даты, занятость столов и цены условные. Названия фильмов не используются, пока не подтверждены права на показ.</p>
+  <p class="note" style="margin-bottom:18px">Прототип: занятость столов условная. Цена зависит от зала: большой зал — пакет «Базовый», средний — «Стандартный», малый — «Расширенный». Права на показ фильмов не подтверждены, расписание — учебное допущение.</p>
   <div class="halls" id="halls" role="group" aria-label="Выбор зала"></div>
+  <details class="week-box"><summary>Расписание сеансов по дням недели</summary><div id="week" class="week"></div><p class="note" style="margin:8px 0 0">Вечер = welcome 20 мин + вступление 10 + фильм + обсуждение или квиз 30 + завершение 10; затем 30 мин уборка и новая сервировка. Режим 16:00–23:00. Более взрослые фильмы стоят ближе к вечеру. Возрастные категории и права на показ не проверены.</p></details>
   <div class="book">
     <div class="b-left">
       <h3 class="step-h"><i>1</i> Фильм</h3>
@@ -188,6 +191,10 @@
     <div class="acc-i"><button type="button" aria-expanded="false">Как забронировать столик?</button><div class="a"><div><p>На главной странице в разделе «Фильмы и бронирование» выберите зал, фильм, дату, сеанс и стол, затем укажите количество гостей и нажмите «Перейти к оформлению». Дальше заполните анкету. Оплаты в прототипе нет.</p></div></div></div><div class="acc-i"><button type="button" aria-expanded="false">Есть ли у вас вегетарианские блюда?</button><div class="a"><div><p>Меню ещё не утверждено, поэтому точный ответ дать нельзя. При оформлении брони можно поставить галочку «Нужны корректировки блюд» и указать, что не добавлять, и на сколько персон. Причину и диагнозы указывать не нужно.</p></div></div></div><div class="acc-i"><button type="button" aria-expanded="false">Как отменить бронь?</button><div class="a"><div><p>Правила возврата и сроки отмены пока не утверждены. До запуска отмена и перенос обрабатываются через чат поддержки; он появится вместе с рабочей версией сайта.</p></div></div></div><div class="acc-i"><button type="button" aria-expanded="false">Можно ли прийти с питомцем?</button><div class="a"><div><p>Информации пока нет: правила для гостей с животными будут определены вместе с санитарными требованиями к залу. Мы обновим ответ.</p></div></div></div>
   </div>
   <div class="center" style="margin-top:22px"><a class="btn btn--ghost" href="faq.html">Все вопросы и обратная связь <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="reviews tk has-label" style="padding-top:38px;margin-top:40px" aria-labelledby="h-rev"><span class="tk-label"><svg><use href="#i-spark"/></svg><span id="h-rev">Отзывы гостей</span><svg><use href="#i-spark"/></svg></span>
+    <div id="reviews-list" class="rev-list" aria-live="polite"><p class="note rev-empty">Загружаем отзывы…</p></div>
+    <p class="note center" style="margin:12px 0 0">Оставить отзыв можно на странице <a href="faq.html#h-fb">«Вопросы и обратная связь»</a>: выберите тему «Отзыв». Публикуются только проверенные отзывы.</p>
+  </div>
 </section>
 
 <section class="sec" id="s6" data-dot="Карта и адрес" aria-labelledby="h-map">
@@ -223,6 +230,6 @@
 </div>
 </div>
 
-<script src="assets/js/config.js" defer></script><script src="assets/js/data.js" defer></script><script src="assets/js/forms.js" defer></script><script src="assets/js/common.js" defer></script><script src="assets/js/booking.js" defer></script><script src="assets/js/certificate.js" defer></script>
+<script src="assets/js/config.js" defer></script><script src="assets/js/data.js" defer></script><script src="assets/js/forms.js" defer></script><script src="assets/js/common.js" defer></script><script src="assets/js/booking.js" defer></script><script src="assets/js/certificate.js" defer></script><script src="assets/js/reviews.js" defer></script><script src="assets/js/xmas.js" defer></script>
 </body>
 </html>

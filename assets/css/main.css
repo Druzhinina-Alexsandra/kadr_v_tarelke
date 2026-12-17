@@ -508,3 +508,11 @@ dialog.modal::backdrop{background:rgba(33,1,0,.6)}
 .rev p{margin:6px 0 4px;overflow-wrap:anywhere}
 .rev-empty{margin:0;text-align:center}
 [hidden]{display:none!important}
+
+.week-box{margin:0 0 18px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.4)}
+.week-box summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:36px;display:flex;align-items:center}
+.week table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.week th,.week td{text-align:left;padding:8px 10px;border-top:1px solid rgba(0,0,0,.1);vertical-align:top}
+.week thead th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.ws{display:block;margin-bottom:4px}.ws small{opacity:.75}
+@media (max-width:560px){.week th,.week td{display:block;padding:4px 6px}.week thead{display:none}.week tr{display:block;border-top:1px solid rgba(0,0,0,.1);padding:6px 0}}

@@ -39,7 +39,7 @@ COMMON = {"ARROW": ARROW, "SP": '<svg aria-hidden="true"><use href="#i-spark"/><
 
 def shell(fname, title, desc, theme, nav, content, scripts, deco=True, fab=None, full_footer=False, extra="", book_href="index.html#booking"):
     body_attr = f' data-theme="{theme}"' + (f' data-fab="{fab}"' if fab else "")
-    sc = "".join(f'<script src="assets/js/{s}" defer></script>' for s in ["config.js", "data.js", "forms.js", "common.js"] + scripts)
+    sc = "".join(f'<script src="assets/js/{s}" defer></script>' for s in ["config.js", "data.js", "forms.js", "common.js"] + scripts + ["xmas.js"])
     html = f'''<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -52,6 +52,8 @@ def shell(fname, title, desc, theme, nav, content, scripts, deco=True, fab=None,
 <link rel="preload" href="assets/fonts/PlayfairDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Lora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/xmas.css">
+<script src="assets/js/xmas-init.js"></script>
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
 <meta name="robots" content="noindex">
 </head>
@@ -88,7 +90,7 @@ for k, v in labels.items():
 idx = idx.replace('<div id="s8" aria-hidden="true"></div>', '')
 idx = idx.replace('</section>\n', '</section>\n', 1)
 shell("index.html", "Кадр в тарелке — кино-застолье в Ростове-на-Дону", "Фильм, ужин и атмосфера — за одну бронь. Учебный проект тематического ресторана «Кадр в тарелке».", "red", "index.html",
-      idx, ["booking.js", "certificate.js"], fab="home", full_footer=True)
+      idx, ["booking.js", "certificate.js", "reviews.js"], fab="home", full_footer=True)
 # 8-я секция (футер) для точек: пометим footer
 t = (ROOT/"index.html").read_text(encoding="utf-8").replace('<footer class="foot" id="legal">', '<footer class="foot" id="s8" data-dot="Юридический блок">')
 (ROOT/"index.html").write_text(t, encoding="utf-8")

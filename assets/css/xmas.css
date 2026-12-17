@@ -1,0 +1,76 @@
+/* Зимнее оформление (1 декабря – 31 января). Подключается всегда, правила действуют только при html.xmas. */
+.xmas body{position:relative}
+.xmas .page{padding-top:clamp(98px,10.5vw,150px)}
+.xmas .ticket{--xm-tone:var(--garnet)}
+.xmas [data-theme=navy] .ticket{--xm-tone:#1C2430}
+.xmas [data-theme=green] .ticket{--xm-tone:#6B6F4E}
+
+/* ----- верх: флажки, бахрома, сугробы ----- */
+.xm-top{position:absolute;top:0;left:0;right:0;height:190px;z-index:30;pointer-events:none;overflow:hidden}
+.xm-flags{position:absolute;top:0;left:0;right:0;opacity:.85}
+.xm-flags svg{display:block;overflow:visible;max-width:none}
+.xm-flag{transform-box:fill-box;transform-origin:50% 0;animation:xm-sway 4.2s ease-in-out infinite alternate}
+@keyframes xm-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.xm-fringe{position:absolute;top:18px;left:0;right:0}
+.xm-s{position:absolute;width:1px;background:linear-gradient(rgba(33,1,0,.5),rgba(33,1,0,.25));transform:translateX(-.5px)}
+.xm-b{position:absolute;left:-4px;width:9px;height:9px;font-style:normal;--c:#FECE79}
+.xm-k{position:absolute;inset:1px;border-radius:50%;background:var(--c);box-shadow:0 0 3px var(--c);animation:xm-core 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.41s)}
+.xm-h{position:absolute;left:-11px;top:-11px;width:31px;height:31px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 85%,transparent) 0,color-mix(in srgb,var(--c) 38%,transparent) 38%,transparent 70%);animation:xm-glow 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.41s);will-change:transform,opacity}
+@keyframes xm-glow{0%,100%{transform:scale(1.35);opacity:1}50%{transform:scale(.42);opacity:.5}}
+@keyframes xm-core{0%,100%{transform:scale(1.15);opacity:1}50%{transform:scale(.8);opacity:.75}}
+.xm-drift{position:absolute;top:0;left:0;right:0;height:0}
+.xm-g{position:absolute;top:-12px}
+.xm-lobe{position:absolute;inset:0;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(#fff,#F7FAFD 62%,#DCE8F3);box-shadow:0 3px 6px rgba(90,120,160,.28)}
+.xm-ic{position:absolute;margin-left:-4px;background:linear-gradient(rgba(255,255,255,.96),rgba(186,213,240,.8));clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 1px 1px rgba(90,120,160,.35))}
+.xm-enter .xm-g{animation:xm-drop 1s cubic-bezier(.3,1.35,.5,1) both;animation-delay:var(--d)}
+@keyframes xm-drop{from{transform:translateY(-140%)}to{transform:none}}
+.xm-fixed{position:fixed;left:0;right:0;top:0;height:100vh;z-index:9999;pointer-events:none;overflow:hidden}
+.xm-fixed .xm-drift{position:absolute;top:0}
+.xm-leave .xm-g{animation:xm-crumble .8s cubic-bezier(.55,0,.9,.55) forwards;animation-delay:var(--d)}
+@keyframes xm-crumble{to{transform:translate(var(--dx),115vh) rotate(var(--r));opacity:.9}}
+.xm-clump{position:absolute;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(90,120,160,.35);animation:xm-fall var(--du) cubic-bezier(.5,0,.9,.5) var(--dl) forwards}
+@keyframes xm-fall{to{transform:translate(var(--dx),105vh)}}
+
+/* ----- украшения фона секций (полупрозрачные, за текстом) ----- */
+.xm-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.xm-art{position:absolute;display:block;max-width:none}
+.xm-branch{width:clamp(200px,22vw,300px);top:2%;right:-10px;opacity:.5}
+.xm-branch.flip{right:auto;left:-10px;transform:scaleX(-1)}
+.xm-s8{color:var(--xm-tone);opacity:.07}
+.xm-s8.a{width:clamp(180px,24vw,340px);right:3%;top:6%}
+.xm-s8.g{width:clamp(140px,16vw,220px);left:2%;top:10%}
+.xm-fl{color:var(--xm-tone);opacity:.06}
+.xm-fl.b{width:clamp(170px,22vw,300px);left:-2%;bottom:0}
+.xm-fl.f{width:clamp(140px,16vw,230px);right:2%;top:8%}
+.xm-fir{color:#6B6F4E;opacity:.13;height:auto}
+.xm-fir.e{width:clamp(100px,11vw,150px);left:2%;bottom:6%}
+.xm-fir.i{width:clamp(90px,9vw,130px);right:3%;bottom:4%}
+.xm-sp{width:26px;height:26px;opacity:.55}
+.xm-sp.c{right:12%;bottom:18%}.xm-sp.d{left:5%;top:18%}.xm-sp.h{left:14%;bottom:14%;width:20px;height:20px}
+.xm-tw{animation:xm-twinkle 3.4s ease-in-out infinite}
+@keyframes xm-twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.3}50%{transform:scale(1.1) rotate(18deg);opacity:.75}}
+.xm-stripes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(140,9,2,.04) 0 34px,transparent 34px 68px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+[data-theme=navy] .xm-stripes{background:repeating-linear-gradient(90deg,rgba(28,36,48,.045) 0 34px,transparent 34px 68px)}
+[data-theme=green] .xm-stripes{background:repeating-linear-gradient(90deg,rgba(107,111,78,.07) 0 34px,transparent 34px 68px)}
+@media (max-width:1023px){.xm-branch{opacity:.35;width:180px}.xm-fir,.xm-fl{display:none}}
+@media (max-width:767px){.xm-bg{display:none}}
+
+/* ----- снегопад, мороз, сугроб снизу ----- */
+.xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.xm-frost{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(214,232,250,.35) 58%,rgba(226,240,255,.8) 100%);
+  -webkit-backdrop-filter:blur(.6px);backdrop-filter:blur(.6px);transition:opacity .9s ease,filter .9s ease}
+.xm-fx{position:absolute;inset:0;width:100%;height:100%}
+.xm-frost.xm-melt{opacity:0!important;filter:blur(7px)}
+.xm-bank{position:fixed;left:0;right:0;bottom:0;height:min(22vh,170px);z-index:89;pointer-events:none;transform:translateY(100%);transition:transform 1s cubic-bezier(.5,0,.3,1)}
+.xm-bank svg{width:100%;height:100%;display:block;filter:drop-shadow(0 -2px 4px rgba(90,120,160,.25));animation:xm-blow 7s ease-in-out infinite alternate}
+@keyframes xm-blow{from{transform:translateX(-8px) scaleY(1)}to{transform:translateX(8px) scaleY(1.07)}}
+.xm-bank.xm-melt{transform:translateY(105%)!important}
+.xm-drop{position:fixed;top:-12px;width:7px;height:11px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:linear-gradient(#EAF4FF,#9CC4EA);z-index:95;pointer-events:none;animation:xm-run 1.2s cubic-bezier(.5,0,.8,.6) var(--dl) forwards}
+@keyframes xm-run{0%{transform:translateY(0);opacity:0}12%{opacity:.95}100%{transform:translateY(var(--dh));opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .xm-flag,.xm-h,.xm-k,.xm-tw,.xm-bank svg{animation:none!important}
+  .xm-enter .xm-g{animation:none!important}
+  .xm-snow,.xm-frost,.xm-bank{display:none!important}
+}
