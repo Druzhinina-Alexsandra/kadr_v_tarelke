@@ -10,7 +10,7 @@
  */
 /* Если скрипт создан НЕ из таблицы (на script.google.com), впишите сюда ID таблицы:
    это часть адреса таблицы между /d/ и /edit. Если создан из таблицы, оставьте пустым. */
-var SHEET_ID = '';
+var SHEET_ID = '1KI5xktX3ZlmzW5qvlAYFkIiyBhxoI9DO_mFeBko_vr0';
 var FIRST = ['ts', 'form', 'order'];
 
 function doPost(e) {
