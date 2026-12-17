@@ -516,3 +516,6 @@ dialog.modal::backdrop{background:rgba(33,1,0,.6)}
 .week thead th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
 .ws{display:block;margin-bottom:4px}.ws small{opacity:.75}
 @media (max-width:560px){.week th,.week td{display:block;padding:4px 6px}.week thead{display:none}.week tr{display:block;border-top:1px solid rgba(0,0,0,.1);padding:6px 0}}
+
+.film .poster{width:48px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none;box-shadow:0 2px 6px rgba(33,1,0,.18)}
+.film{justify-content:flex-start}.film .ft{flex:1;min-width:0}.film .price{margin-left:auto;text-align:right}

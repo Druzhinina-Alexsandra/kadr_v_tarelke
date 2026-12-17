@@ -27,7 +27,7 @@
     D.FILMS.forEach(f => {
       const b = document.createElement("button"); b.type = "button"; b.className = "film"; b.setAttribute("aria-pressed", st.film === f.id);
       const when = st.film === f.id && st.date ? " — " + D.ruDate(st.date) : "";
-      b.innerHTML = "<span><b>" + f.name + when + "</b><small class='num'>" + f.min + " мин · вечер целиком " + Math.floor(D.slotMin(f) / 60) + " ч " + (D.slotMin(f) % 60) + " мин" + (st.film === f.id && st.time ? " · сеанс " + st.time : "") + "</small></span><span class='price num'>" + D.fmt(unit()) + "<br><small style='font-weight:400'>детский " + D.fmt(unit() * (1 - D.CHILD_DISCOUNT)) + "</small></span>";
+      b.innerHTML = "<img class='poster' src='assets/img/posters/" + f.id + ".jpg' alt='Афиша: " + f.name + "' width='48' height='64' loading='lazy'><span class='ft'><b>" + f.name + when + "</b><small class='num'>" + f.min + " мин · вечер целиком " + Math.floor(D.slotMin(f) / 60) + " ч " + (D.slotMin(f) % 60) + " мин" + (st.film === f.id && st.time ? " · сеанс " + st.time : "") + "</small></span><span class='price num'>" + D.fmt(unit()) + "<br><small style='font-weight:400'>детский " + D.fmt(unit() * (1 - D.CHILD_DISCOUNT)) + "</small></span>";
       b.onclick = () => { if (st.film !== f.id) { st.film = f.id; st.date = null; st.time = null; st.table = null; st.guests = null; const m = firstShowMonth(f); st.month = m; }
         calBox.hidden = false; renderFilms(); renderCal(); renderChips(); renderPlan(); update(); calBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
       filmsEl.appendChild(b);

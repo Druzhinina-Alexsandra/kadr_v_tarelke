@@ -116,6 +116,90 @@
   }
   function sparkle(cls) { const s = sv("svg", { viewBox: "0 0 40 40", class: "xm-art xm-tw " + cls }); sv("path", { d: "M20 1C21.5 13 27 18.5 39 20 27 21.500 21.500 27 20 39 18.500 27 13 21.500 1 20 13 18.500 18.500 13 20 1Z", fill: C.gold }, s); return s; }
 
+
+  /* ---------- пара еловых веток с гирляндой, бантик, блёстки (по сторонам плашек) и отдельные украшения по картинке 4 ---------- */
+  const LCOL = [C.butter, C.gold, "#F4A58A", C.bone];
+  function needles(g, P0, Pc, P1, sign, n) {
+    for (let i = 1; i <= n; i++) {
+      const t = i / (n + 1), x = (1 - t) * (1 - t) * P0[0] + 2 * (1 - t) * t * Pc[0] + t * t * P1[0], y = (1 - t) * (1 - t) * P0[1] + 2 * (1 - t) * t * Pc[1] + t * t * P1[1];
+      const L = 11 * (1 - t * 0.45) + 3;
+      [-1, 1].forEach(d => sv("path", { d: "M" + x.toFixed(1) + " " + y.toFixed(1) + " l" + (L * 0.8).toFixed(1) + " " + (d * L * 0.7).toFixed(1), stroke: C.olive, "stroke-width": "2.2", "stroke-linecap": "round", fill: "none" }, g));
+    }
+  }
+  function bowSvg(g, cx, cy, k) {
+    k = k || 1;
+    sv("path", { d: "M" + cx + " " + cy + " q" + (-12 * k) + " " + (-11 * k) + " " + (-14 * k) + " " + (-1 * k) + " q" + (2 * k) + " " + (11 * k) + " " + (14 * k) + " " + (1 * k) + "Z", fill: C.garnet }, g);
+    sv("path", { d: "M" + cx + " " + cy + " q" + (12 * k) + " " + (-11 * k) + " " + (14 * k) + " " + (-1 * k) + " q" + (-2 * k) + " " + (11 * k) + " " + (-14 * k) + " " + (1 * k) + "Z", fill: C.garnet }, g);
+    sv("path", { d: "M" + cx + " " + cy + " l" + (-6 * k) + " " + (13 * k) + " M" + cx + " " + cy + " l" + (6 * k) + " " + (13 * k), stroke: C.indian, "stroke-width": 3 * k, "stroke-linecap": "round", fill: "none" }, g);
+    sv("circle", { cx, cy, r: 3.2 * k, fill: C.gold }, g);
+  }
+  function pair() {
+    const s = sv("svg", { viewBox: "0 0 112 64", class: "xm-art xm-pair" });
+    seed = 91;
+    [[-1, [104, 8], [58, 14]], [1, [104, 56], [58, 50]]].forEach(([sg, P1, Pc], bi) => {
+      const P0 = [10, 32], g = sv("g", {}, s);
+      sv("path", { d: "M10 32 Q" + Pc[0] + " " + Pc[1] + " " + P1[0] + " " + P1[1], stroke: C.tobacco, "stroke-width": "2.6", fill: "none", "stroke-linecap": "round" }, g);
+      needles(g, P0, Pc, P1, sg, 9);
+      /* гирлянда: тонкая нить и огоньки */
+      sv("path", { d: "M10 32 Q" + (Pc[0] - 4) + " " + (Pc[1] + sg * 7) + " " + (P1[0] - 6) + " " + (P1[1] - sg * 1), stroke: C.bistre, "stroke-opacity": ".35", "stroke-width": "1", fill: "none" }, g);
+      for (let i = 1; i <= 5; i++) {
+        const t = i / 6, tt = 1 - t, x = tt * tt * 10 + 2 * tt * t * (Pc[0] - 4) + t * t * (P1[0] - 6), y = tt * tt * 32 + 2 * tt * t * (Pc[1] + sg * 7) + t * t * (P1[1] - sg), col = LCOL[(i + bi * 2) % 4], dl = ((i + bi * 3) * -.53).toFixed(2) + "s";
+        sv("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 5.5, fill: col, class: "xm-lh", style: "animation-delay:" + dl }, g);
+        sv("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 2, fill: col, class: "xm-lk", style: "animation-delay:" + dl }, g);
+      }
+    });
+    bowSvg(s, 11, 32, .9);
+    sv("path", { d: "M100 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z", fill: C.gold, class: "xm-tw", style: "animation-delay:-1s" }, s);
+    sv("path", { d: "M70 30l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z", fill: C.butter, class: "xm-tw", style: "animation-delay:-2.2s" }, s);
+    return s;
+  }
+  function single(kind) {
+    const s = sv("svg", { viewBox: "0 0 60 70", class: "xm-art xm-one" });
+    if (kind === "bell") {
+      sv("path", { d: "M30 14c-10 0-15 9-15 20 0 8-3 12-6 15h42c-3-3-6-7-6-15 0-11-5-20-15-20z", fill: C.gold }, s);
+      sv("path", { d: "M22 22c-3 4-4 9-4 14", stroke: C.butter, "stroke-width": "3", "stroke-linecap": "round", fill: "none" }, s);
+      sv("path", { d: "M8 49h44", stroke: C.tobacco, "stroke-width": "3", "stroke-linecap": "round" }, s);
+      sv("circle", { cx: 30, cy: 55, r: 5, fill: C.tobacco }, s);
+      [[-1], [1]].forEach(([d]) => sv("path", { d: "M30 12q" + d * 14 + " -12 " + d * 24 + " 2", stroke: C.olive, "stroke-width": "3", fill: "none", "stroke-linecap": "round" }, s));
+      bowSvg(s, 30, 12, .8);
+    } else if (kind === "bow") {
+      bowSvg(s, 30, 28, 1.7);
+    } else if (kind === "holly") {
+      [[-1, 0], [1, 0]].forEach(([d]) => sv("path", { d: "M30 34c" + d * 6 + " -14 " + d * 22 + " -16 " + d * 26 + " -2 -8 2 -8 8 -12 10 -4 -4 -10 -2 -14 -8z", fill: C.olive }, s));
+      sv("path", { d: "M30 34c-2 8-14 12-24 10 4-8 12-12 24-10z", fill: "#5C6041" }, s);
+      [[26, 38], [34, 40], [30, 46]].forEach(([x, y]) => sv("circle", { cx: x, cy: y, r: 4.6, fill: C.garnet }, s));
+    } else if (kind === "bauble") {
+      sv("path", { d: "M30 4v14", stroke: C.bistre, "stroke-opacity": ".5", "stroke-width": "1.5" }, s);
+      sv("rect", { x: 25, y: 16, width: 10, height: 7, rx: 1.5, fill: C.gold }, s);
+      sv("circle", { cx: 30, cy: 42, r: 19, fill: C.garnet }, s);
+      sv("path", { d: "M14 42q16 12 32 0", stroke: C.butter, "stroke-width": "2.4", fill: "none" }, s);
+      sv("path", { d: "M20 32q3-8 12-9", stroke: "#fff", "stroke-opacity": ".55", "stroke-width": "3", "stroke-linecap": "round", fill: "none" }, s);
+    } else {
+      sv("path", { d: "M8 60Q30 30 54 10", stroke: C.tobacco, "stroke-width": "2.6", fill: "none", "stroke-linecap": "round" }, s);
+      needles(s, [8, 60], [30, 30], [54, 10], 1, 7);
+      sv("circle", { cx: 28, cy: 36, r: 4.5, fill: C.gold }, s); sv("circle", { cx: 40, cy: 24, r: 4, fill: C.garnet }, s);
+      sv("path", { d: "M50 40l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z", fill: C.gold, class: "xm-tw" }, s);
+    }
+    return s;
+  }
+  function sidePlates() {
+    if (innerWidth < 1000) return;
+    const sel = ".acc-i, .plate, .week-box, .reviews, .map-embed";
+    const list = Array.from(document.querySelectorAll(sel)).filter(e => !e.closest("form"));
+    let n = 0;
+    list.forEach((e, i) => {
+      if (i % 2 !== 0 && !e.matches(".reviews")) return;
+      const side = (n++ % 2) ? "r" : "l", d = el("span", "xm-side " + side, e); d.setAttribute("aria-hidden", "true"); d.appendChild(pair());
+    });
+  }
+  function singles(box, k) {
+    const kinds = ["bell", "bow", "holly", "bauble", "sprig"], pos = [["right:4%", "top:40%"], ["left:3%", "top:55%"], ["right:7%", "bottom:6%"], ["left:6%", "top:8%"]];
+    [0, 1].forEach(j => {
+      const o = single(kinds[(k * 2 + j) % kinds.length]), p = pos[(k + j * 2) % pos.length];
+      o.setAttribute("style", p[0] + ";" + p[1]); box.appendChild(o);
+    });
+  }
+
   function decorate() {
     if (innerWidth < 768) return;
     let blocks = Array.from(document.querySelectorAll("main .hero, main .sec"));
@@ -129,7 +213,9 @@
       else if (m === 2) { box.appendChild(fir("xm-fir e")); box.appendChild(flake("xm-fl f")); }
       else if (m === 3) { el("div", "xm-stripes", box); box.appendChild(branch(true)); }
       else { box.appendChild(star8("xm-s8 g")); box.appendChild(sparkle("xm-sp h")); box.appendChild(fir("xm-fir i")); }
+      singles(box, k);
     });
+    sidePlates();
   }
   decorate();
 
