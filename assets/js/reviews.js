@@ -6,7 +6,15 @@
   const form = document.getElementById("fb-form");
   if (form) {
     const rr = document.getElementById("rating-row"), pr = document.getElementById("publish-row");
-    const upd = () => { const r = form.querySelector('input[name="kind"]:checked'); const on = r && r.value === "отзыв"; rr.hidden = !on; pr.hidden = !on; };
+    const upd = () => {
+      const r = form.querySelector('input[name="kind"]:checked'); const on = r && r.value === "отзыв", priv = r && r.value === "частное мероприятие";
+      rr.hidden = !on; pr.hidden = !on;
+      const pb = document.getElementById("priv-box"); pb.hidden = !priv;
+      ["p_date", "p_guests", "p_from", "p_to", "p_hall"].forEach(n => { form.elements[n].required = !!priv; });
+      const m = form.elements.message; m.required = !priv;
+      document.getElementById("msg-l").textContent = priv ? "Дополнительно (если мы не всё спросили)" : "Сообщение";
+      m.placeholder = priv ? "Напишите, что ещё важно знать…" : "Напишите нам…";
+    };
     form.querySelectorAll('input[name="kind"]').forEach(i => i.addEventListener("change", upd)); upd();
     form.addEventListener("reset", () => setTimeout(upd, 0));
   }

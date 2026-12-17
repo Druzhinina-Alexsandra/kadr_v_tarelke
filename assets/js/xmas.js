@@ -133,26 +133,6 @@
     sv("path", { d: "M" + cx + " " + cy + " l" + (-6 * k) + " " + (13 * k) + " M" + cx + " " + cy + " l" + (6 * k) + " " + (13 * k), stroke: C.indian, "stroke-width": 3 * k, "stroke-linecap": "round", fill: "none" }, g);
     sv("circle", { cx, cy, r: 3.2 * k, fill: C.gold }, g);
   }
-  function pair() {
-    const s = sv("svg", { viewBox: "0 0 112 64", class: "xm-art xm-pair" });
-    seed = 91;
-    [[-1, [104, 8], [58, 14]], [1, [104, 56], [58, 50]]].forEach(([sg, P1, Pc], bi) => {
-      const P0 = [10, 32], g = sv("g", {}, s);
-      sv("path", { d: "M10 32 Q" + Pc[0] + " " + Pc[1] + " " + P1[0] + " " + P1[1], stroke: C.tobacco, "stroke-width": "2.6", fill: "none", "stroke-linecap": "round" }, g);
-      needles(g, P0, Pc, P1, sg, 9);
-      /* гирлянда: тонкая нить и огоньки */
-      sv("path", { d: "M10 32 Q" + (Pc[0] - 4) + " " + (Pc[1] + sg * 7) + " " + (P1[0] - 6) + " " + (P1[1] - sg * 1), stroke: C.bistre, "stroke-opacity": ".35", "stroke-width": "1", fill: "none" }, g);
-      for (let i = 1; i <= 5; i++) {
-        const t = i / 6, tt = 1 - t, x = tt * tt * 10 + 2 * tt * t * (Pc[0] - 4) + t * t * (P1[0] - 6), y = tt * tt * 32 + 2 * tt * t * (Pc[1] + sg * 7) + t * t * (P1[1] - sg), col = LCOL[(i + bi * 2) % 4], dl = ((i + bi * 3) * -.53).toFixed(2) + "s";
-        sv("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 5.5, fill: col, class: "xm-lh", style: "animation-delay:" + dl }, g);
-        sv("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 2, fill: col, class: "xm-lk", style: "animation-delay:" + dl }, g);
-      }
-    });
-    bowSvg(s, 11, 32, .9);
-    sv("path", { d: "M100 30l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z", fill: C.gold, class: "xm-tw", style: "animation-delay:-1s" }, s);
-    sv("path", { d: "M70 30l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z", fill: C.butter, class: "xm-tw", style: "animation-delay:-2.2s" }, s);
-    return s;
-  }
   function single(kind) {
     const s = sv("svg", { viewBox: "0 0 60 70", class: "xm-art xm-one" });
     if (kind === "bell") {
@@ -182,15 +162,58 @@
     }
     return s;
   }
-  function sidePlates() {
-    if (innerWidth < 1000) return;
-    const sel = ".acc-i, .plate, .week-box, .reviews, .map-embed";
-    const list = Array.from(document.querySelectorAll(sel)).filter(e => !e.closest("form"));
-    let n = 0;
-    list.forEach((e, i) => {
-      if (i % 2 !== 0 && !e.matches(".reviews")) return;
-      const side = (n++ % 2) ? "r" : "l", d = el("span", "xm-side " + side, e); d.setAttribute("aria-hidden", "true"); d.appendChild(pair());
+  /* пушистая еловая ветка: густая хвоя, гирлянда, игрушки и бантик; o = {bow, t, balls, seed} */
+  const GREENS = ["#3F4A33", "#55603F", "#6B6F4E", "#7F8A5C"];
+  function fluffy(o) {
+    const s = sv("svg", { viewBox: "0 0 260 120", class: "xm-art xm-brsvg" });
+    seed = o.seed || 7;
+    const P0 = [6, 40], Pc = [120, 78], P1 = [254, 44];
+    const at = t => { const u = 1 - t; return [u * u * P0[0] + 2 * u * t * Pc[0] + t * t * P1[0], u * u * P0[1] + 2 * u * t * Pc[1] + t * t * P1[1]]; };
+    const ang = t => { const u = 1 - t, dx = 2 * u * (Pc[0] - P0[0]) + 2 * t * (P1[0] - Pc[0]), dy = 2 * u * (Pc[1] - P0[1]) + 2 * t * (P1[1] - Pc[1]); return Math.atan2(dy, dx); };
+    sv("path", { d: "M" + P0 + " Q" + Pc + " " + P1, stroke: C.tobacco, "stroke-width": "6", fill: "none", "stroke-linecap": "round" }, s);
+    [[0, 34, 3.6, 1], [1, 28, 3.2, .8], [2, 20, 2.8, .6]].forEach(([layer, len, w, dens]) => {
+      const g = sv("g", { stroke: GREENS[layer + (layer === 2 ? 1 : 0)], "stroke-width": w, "stroke-linecap": "round", fill: "none" }, s);
+      const N = Math.round(30 * dens);
+      for (let i = 0; i <= N; i++) {
+        const t = i / N, [x, y] = at(t), a0 = ang(t), L = len * (1 - .5 * t) + 6;
+        for (let k = 0; k < 6; k++) {
+          const sgn = k % 2 ? 1 : -1, a = a0 + sgn * (.5 + sR(0, 1.05)) , l = L * sR(.6, 1.05);
+          sv("path", { d: "M" + x.toFixed(1) + " " + y.toFixed(1) + " l" + (Math.cos(a) * l).toFixed(1) + " " + (Math.sin(a) * l).toFixed(1) }, g);
+        }
+      }
     });
+    /* гирлянда: нить и огоньки с мерцанием */
+    const wire = [];
+    for (let i = 0; i <= 12; i++) { const t = i / 12, [x, y] = at(t); wire.push((i ? "L" : "M") + x.toFixed(1) + " " + (y + 6 + Math.sin(t * 18) * 7).toFixed(1)); }
+    sv("path", { d: wire.join(" "), stroke: C.bistre, "stroke-opacity": ".45", "stroke-width": "1.1", fill: "none" }, s);
+    for (let i = 1; i <= 9; i++) {
+      const t = i / 10, [x, y] = at(t), yy = (y + 6 + Math.sin(t * 18) * 7).toFixed(1), col = LCOL[(i + (o.seed || 0)) % 4], dl = (i * -.47).toFixed(2) + "s";
+      sv("circle", { cx: x.toFixed(1), cy: yy, r: 6.5, fill: col, class: "xm-lh", style: "animation-delay:" + dl }, s);
+      sv("circle", { cx: x.toFixed(1), cy: yy, r: 2.6, fill: col, class: "xm-lk", style: "animation-delay:" + dl }, s);
+    }
+    /* ёлочные шары */
+    const BC = [C.garnet, C.gold, "#B14A36", C.bone, C.midnight || "#2d3a56"];
+    (o.balls || [.3, .55, .8]).forEach((t, i) => {
+      const [x, y] = at(t), yy = y + 15 + (i % 2) * 5, col = BC[(i + (o.seed || 0)) % BC.length];
+      sv("path", { d: "M" + x.toFixed(1) + " " + (y + 4).toFixed(1) + " V" + (yy - 10).toFixed(1), stroke: C.bistre, "stroke-opacity": ".5", "stroke-width": "1" }, s);
+      sv("rect", { x: (x - 3.5).toFixed(1), y: (yy - 13).toFixed(1), width: 7, height: 5, rx: 1, fill: C.gold }, s);
+      sv("circle", { cx: x.toFixed(1), cy: yy.toFixed(1), r: 10, fill: col }, s);
+      sv("path", { d: "M" + (x - 5.5).toFixed(1) + " " + (yy - 3).toFixed(1) + " q2.5 -5 7 -5.5", stroke: "#fff", "stroke-opacity": ".6", "stroke-width": "2.2", "stroke-linecap": "round", fill: "none" }, s);
+    });
+    const [bx, by] = at(o.bow == null ? .18 : o.bow);
+    bowSvg(s, bx, by + 2, 1.6);
+    sv("path", { d: "M215 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z", fill: C.butter, class: "xm-tw", style: "animation-delay:-1.3s" }, s);
+    return s;
+  }
+  function lay(host, side, o) {
+    if (!host || host.querySelector(":scope > .xm-br." + side)) return;
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    const d = el("span", "xm-br " + side, host); d.setAttribute("aria-hidden", "true"); d.appendChild(fluffy(o));
+  }
+  function corners() {
+    const three = document.querySelectorAll(".hero .three > .tk");
+    if (three.length === 3) { lay(three[0], "l", { seed: 3, bow: .16 }); lay(three[2], "r", { seed: 5, bow: .16 }); lay(three[1], "c", { seed: 9, bow: .5, balls: [.22, .5, .78] }); }
+    document.querySelectorAll(".pform, .q-form").forEach((f, i) => { lay(f, "l", { seed: 2 + i, bow: .16 }); lay(f, "r", { seed: 6 + i, bow: .16, balls: [.25, .5, .75] }); });
   }
   function singles(box, k) {
     const kinds = ["bell", "bow", "holly", "bauble", "sprig"], pos = [["right:4%", "top:40%"], ["left:3%", "top:55%"], ["right:7%", "bottom:6%"], ["left:6%", "top:8%"]];
@@ -201,6 +224,7 @@
   }
 
   function decorate() {
+    corners();
     if (innerWidth < 768) return;
     let blocks = Array.from(document.querySelectorAll("main .hero, main .sec"));
     if (!blocks.length) { const m = document.querySelector("main") || document.querySelector(".ticket"); if (m) blocks = [m]; }
@@ -215,7 +239,7 @@
       else { box.appendChild(star8("xm-s8 g")); box.appendChild(sparkle("xm-sp h")); box.appendChild(fir("xm-fir i")); }
       singles(box, k);
     });
-    sidePlates();
+    corners();
   }
   decorate();
 

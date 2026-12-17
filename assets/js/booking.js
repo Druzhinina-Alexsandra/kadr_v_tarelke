@@ -27,7 +27,7 @@
     D.FILMS.forEach(f => {
       const b = document.createElement("button"); b.type = "button"; b.className = "film"; b.setAttribute("aria-pressed", st.film === f.id);
       const when = st.film === f.id && st.date ? " — " + D.ruDate(st.date) : "";
-      b.innerHTML = "<img class='poster' src='assets/img/posters/" + f.id + ".jpg' alt='Афиша: " + f.name + "' width='48' height='64' loading='lazy'><span class='ft'><b>" + f.name + when + "</b><small class='num'>" + f.min + " мин · вечер целиком " + Math.floor(D.slotMin(f) / 60) + " ч " + (D.slotMin(f) % 60) + " мин" + (st.film === f.id && st.time ? " · сеанс " + st.time : "") + "</small></span><span class='price num'>" + D.fmt(unit()) + "<br><small style='font-weight:400'>детский " + D.fmt(unit() * (1 - D.CHILD_DISCOUNT)) + "</small></span>";
+      b.innerHTML = "<img class='poster' src='assets/img/posters/" + f.id + ".jpg' alt='Афиша: " + f.name + "' width='48' height='64' loading='lazy'><span class='ft'><b>" + f.name + when + " <i class='age" + (f.age > D.CHILD_MAX_AGE ? " ax" : "") + "' title='Возрастная маркировка'>" + D.ageLabel(f) + "</i></b><small class='num'>" + f.min + " мин · вечер целиком " + Math.floor(D.slotMin(f) / 60) + " ч " + (D.slotMin(f) % 60) + " мин" + (f.age > D.CHILD_MAX_AGE ? " · <span class='no-kids'>без детей за столом</span>" : "") + (st.film === f.id && st.time ? " · сеанс " + st.time : "") + "</small></span><span class='price num'>" + D.fmt(unit()) + "<br><small style='font-weight:400'>детский " + D.fmt(unit() * (1 - D.CHILD_DISCOUNT)) + "</small></span>";
       b.onclick = () => { if (st.film !== f.id) { st.film = f.id; st.date = null; st.time = null; st.table = null; st.guests = null; const m = firstShowMonth(f); st.month = m; }
         calBox.hidden = false; renderFilms(); renderCal(); renderChips(); renderPlan(); update(); calBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
       filmsEl.appendChild(b);
@@ -88,9 +88,21 @@
     if (!ready) { planWrap.innerHTML = "<p class='note' style='padding:30px 18px;text-align:center'>Выберите фильм, дату и сеанс, чтобы увидеть свободные столы.</p>"; return; }
     if (skeleton && !matchMedia("(prefers-reduced-motion: reduce)").matches) { planWrap.innerHTML = "<div class='plan-skel' aria-hidden='true'></div>"; skelTimer = setTimeout(drawPlan, 300); } else drawPlan();
   }
+  /* треугольник со скруглёнными углами */
+  function rtri(P, r) {
+    let d = "";
+    P.forEach((p, i) => {
+      const a = P[(i + P.length - 1) % P.length], b = P[(i + 1) % P.length];
+      const u = v => { const L = Math.hypot(v[0], v[1]); return [v[0] / L, v[1] / L]; };
+      const ua = u([a[0] - p[0], a[1] - p[1]]), ub = u([b[0] - p[0], b[1] - p[1]]);
+      const s1 = [p[0] + ua[0] * r * 1.6, p[1] + ua[1] * r * 1.6], s2 = [p[0] + ub[0] * r * 1.6, p[1] + ub[1] * r * 1.6];
+      d += (i ? "L" : "M") + s1[0].toFixed(1) + " " + s1[1].toFixed(1) + "Q" + p[0] + " " + p[1] + " " + s2[0].toFixed(1) + " " + s2[1].toFixed(1);
+    });
+    return d + "Z";
+  }
   function drawPlan() {
     const hall = D.HALLS[st.hall], busy = D.busyMap(st.hall, st.film, st.date, st.time);
-    const OFF = 60, H = Math.max(...hall.tables.map(t => t[1])) + OFF + 80 + 40 + (st.hall === "big" ? 20 : 0);
+    const OFF = 60, H = Math.max(...hall.tables.map(t => t[1])) + OFF + 100 + 40;
     planWrap.innerHTML = "";
     const s = svg("svg", { viewBox: "0 0 800 " + H, class: "plan", role: "group", "aria-label": "План: " + hall.name });
     const defs = svg("defs", {}, s), p = svg("pattern", { id: "hatch", width: 8, height: 8, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
@@ -101,13 +113,29 @@
     [[40, 10], [730, 10]].forEach(([x, y]) => { svg("rect", { x, y, width: 30, height: 40, fill: "#d8c9a8", stroke: "#3a2a20" }, s); const t = svg("text", { x: x + 15, y: y + 24, "text-anchor": "middle" }, s); t.textContent = "АС"; });
     [[10, H - 40], [730, H - 40]].forEach(([x, y]) => { svg("rect", { x, y, width: 60, height: 30, fill: "none", stroke: "#3a2a20", "stroke-dasharray": "4 3" }, s); const t = svg("text", { x: x + 30, y: y + 19, "text-anchor": "middle" }, s); t.textContent = "выход"; });
     hall.tables.forEach(([cx, top0, n], i) => {
-      const top = top0 + OFF, w = n === 2 ? 80 : n === 3 ? 108 : 136, x = cx - w / 2, num = i + 1, isBusy = busy[i], sel = st.table === num;
-      const g = svg("g", { class: "tbl" + (isBusy ? " busy" : "") + (sel ? " sel" : ""), role: "button", tabindex: isBusy ? -1 : 0, "aria-pressed": sel, "aria-disabled": isBusy, "aria-label": "Стол " + num + ", " + n + " " + (n === 4 ? "места" : n === 2 ? "места" : "места") + ", " + (isBusy ? "занято" : "свободно") }, s);
-      svg("rect", { class: "t-body", x, y: top + 14, width: w, height: 52, rx: 0 }, g);
-      /* стулья только с нижней стороны: край стола, обращённый к экрану (верхний), свободен */
-      for (let j = 0; j < n; j++) svg("rect", { class: "t-chair", x: x + (w / (n + 1)) * (j + 1) - 11, y: top + 68, width: 22, height: 11 }, g);
-      const t = svg("text", { x: cx, y: top + 45, "text-anchor": "middle" }, g); t.textContent = num;
-      if (sel) { const c = svg("text", { x: x + w - 12, y: top + 30, "text-anchor": "middle", style: "fill:#2a1700;font-size:16px" }, g); c.textContent = "✓"; }
+      const top = top0 + OFF, num = i + 1, isBusy = busy[i], sel = st.table === num;
+      const g = svg("g", { class: "tbl" + (isBusy ? " busy" : "") + (sel ? " sel" : ""), role: "button", tabindex: isBusy ? -1 : 0, "aria-pressed": sel, "aria-disabled": isBusy, "aria-label": "Стол " + num + ", " + n + " места, " + (isBusy ? "занято" : "свободно") }, s);
+      const chair = (x, y, deg) => svg("rect", { class: "t-chair", x: x - 11, y: y - 5.5, width: 22, height: 11, rx: 3, transform: "rotate(" + deg + " " + x + " " + y + ")" }, g);
+      let tx = cx, ty = top + 45;
+      if (n === 4) {
+        /* прямоугольник: длинная сторона к экрану свободна, по одному стулу на коротких, два на дальней длинной */
+        const w = 136, x = cx - w / 2;
+        svg("rect", { class: "t-body", x, y: top + 14, width: w, height: 52, rx: 8 }, g);
+        chair(x - 8, top + 40, 90); chair(x + w + 8, top + 40, 90);
+        chair(x + w / 3, top + 74, 0); chair(x + 2 * w / 3, top + 74, 0);
+      } else if (n === 3) {
+        /* треугольник с мягкими углами, угол смотрит на экран */
+        svg("path", { class: "t-body", d: rtri([[cx, top + 8], [cx + 56, top + 66], [cx - 56, top + 66]], 9) }, g);
+        chair(cx, top + 74, 0); chair(cx + 28 + 8, top + 36 - 7, 47); chair(cx - 28 - 8, top + 36 - 7, -47);
+        ty = top + 50;
+      } else {
+        /* треугольник: сторона (торец) к экрану свободна, вершина вниз */
+        svg("path", { class: "t-body", d: rtri([[cx - 44, top + 16], [cx + 44, top + 16], [cx, top + 66]], 8) }, g);
+        chair(cx + 22 + 8, top + 41 + 7, -50); chair(cx - 22 - 8, top + 41 + 7, 50);
+        ty = top + 38;
+      }
+      const t = svg("text", { x: tx, y: ty, "text-anchor": "middle" }, g); t.textContent = num;
+      if (sel) { const c = svg("text", { x: tx + 26, y: ty - 14, "text-anchor": "middle", style: "fill:#2a1700;font-size:16px" }, g); c.textContent = "✓"; }
       if (!isBusy) {
         const pick = () => { st.table = num; st.guests = n; renderPlan(); update(); };
         g.addEventListener("click", pick);

@@ -1,17 +1,21 @@
 /* Условные данные прототипа: цены, фильмы, залы. Не использовать как реальные. */
 window.KADR_DATA = (function () {
   /* Фильмы и длительность (мин) — данные команды. Права на показ не подтверждены. */
+  /* age — возрастная маркировка по данным Кинопоиска на 17.12.2026 (источники расходятся, проверить по прокатному удостоверению). Выше 12 — детей за стол брать нельзя. */
   const FILMS = [
-    { id: "kl", name: "Клаус", min: 96 },
-    { id: "dom", name: "Один дома", min: 103 },
-    { id: "dom2", name: "Один дома 2", min: 119 },
-    { id: "ch", name: "Чарли и шоколадная фабрика", min: 100 },
-    { id: "xm", name: "Рождественская история (2009)", min: 91 },
-    { id: "el", name: "Ёлки", min: 90 },
-    { id: "gr", name: "Гринч (2003)", min: 104 },
-    { id: "ed", name: "Эдвард руки-ножницы", min: 105 },
-    { id: "ir", name: "Ирония судьбы, или С лёгким паром!", min: 184 }
+    { id: "kl", name: "Клаус", min: 96, age: 6 },
+    { id: "dom", name: "Один дома", min: 103, age: 0 },
+    { id: "dom2", name: "Один дома 2", min: 119, age: 0 },
+    { id: "ch", name: "Чарли и шоколадная фабрика", min: 100, age: 18 },
+    { id: "xm", name: "Рождественская история (2009)", min: 91, age: 12 },
+    { id: "el", name: "Ёлки", min: 90, age: 12 },
+    { id: "gr", name: "Гринч — похититель Рождества (2000)", min: 104, age: 12 },
+    { id: "ed", name: "Эдвард руки-ножницы", min: 105, age: 16 },
+    { id: "ir", name: "Ирония судьбы, или С лёгким паром!", min: 184, age: 12 }
   ];
+  const ageLabel = f => f.age + "+";
+  const CHILD_MAX_AGE = 12, KID_ALONE_FROM = 10;
+
   /* Слот: welcome 20 + вступление 10 + фильм + обсуждение/квиз 30 + завершение 10; затем пересменка 30 (уборка и новая сервировка).
      Источник параметров: Сценарий_тайминг.xlsx (проектное предложение). Режим 16:00–23:00 — допущение финмодели v2. */
   const SLOT = { welcome: 20, intro: 10, quiz: 30, finish: 10, shift: 30 };
@@ -30,15 +34,16 @@ window.KADR_DATA = (function () {
   };
   const CHILD_DISCOUNT = 0.25;
   /* [центр x, верх y, мест]. Вместимость залов 30 / 25 / 18 сохранена; столы на 4 места условные. */
+  /* Столы в шахматном порядке: [строки], в строке — число мест. Координаты считаются ниже. */
+  function stagger(rows) {
+    const out = []; const XS = { 2: [315, 485], 3: [230, 400, 570], 4: [145, 315, 485, 655] };
+    rows.forEach((r, i) => r.forEach((n, j) => out.push([XS[r.length][j], 70 + i * 125, n])));
+    return out;
+  }
   const HALLS = {
-    big: { name: "Большой зал", cap: 30, pack: "Базовый", price: 3000, tables: [
-      [150,60,2],[400,60,4],[650,60,2],[150,200,2],[400,200,2],[650,200,3],
-      [150,340,2],[400,340,4],[650,340,2],[150,480,3],[400,480,2],[650,480,2]] },
-    mid: { name: "Средний зал", cap: 25, pack: "Стандартный", price: 3800, tables: [
-      [150,60,2],[400,60,4],[650,60,2],[275,200,3],[525,200,2],
-      [150,340,3],[400,340,2],[650,340,3],[275,480,2],[525,480,2]] },
-    small: { name: "Малый зал", cap: 18, pack: "Расширенный", price: 4800, tables: [
-      [150,60,2],[400,60,4],[650,60,2],[275,200,3],[525,200,3],[275,340,2],[525,340,2]] }
+    big: { name: "Большой зал", cap: 30, pack: "Базовый", price: 3000, tables: stagger([[2, 4, 2], [2, 2, 3, 2], [4, 2, 3], [2, 2]]) },
+    mid: { name: "Средний зал", cap: 25, pack: "Стандартный", price: 3800, tables: stagger([[2, 4, 2], [3, 2, 3, 2], [3, 2, 2]]) },
+    small: { name: "Малый зал", cap: 18, pack: "Расширенный", price: 4800, tables: stagger([[2, 4, 2], [3, 2, 3, 2]]) }
   };
   const GUEST_RANGE = { 2: [1, 2], 3: [1, 3], 4: [2, 4] };
   const PACKS = [
@@ -69,5 +74,5 @@ window.KADR_DATA = (function () {
     return HALLS[hall].tables.reduce((s, t, i) => s + (m[i] ? 0 : t[2]), 0);
   }
   function total(unit, adults, children) { return Math.round(unit * adults + unit * (1 - CHILD_DISCOUNT) * children); }
-  return { FILMS, WEEK, SLOT, slotMin, daySchedule, toMin, toTime, HALLS, GUEST_RANGE, PACKS, CHILD_DISCOUNT, fmt, iso, ruDate, sessions, busyMap, seatsLeft, total, pad };
+  return { FILMS, ageLabel, CHILD_MAX_AGE, KID_ALONE_FROM, WEEK, SLOT, slotMin, daySchedule, toMin, toTime, HALLS, GUEST_RANGE, PACKS, CHILD_DISCOUNT, fmt, iso, ruDate, sessions, busyMap, seatsLeft, total, pad };
 })();

@@ -104,6 +104,13 @@
       const e = form.elements.email, p = form.elements.phone;
       if (!e.value.trim() && !p.value.trim()) { setErr(e, true); setErr(p, true); ok = false; first = first || e; }
     }
+    const pf = form.elements.p_from, pt = form.elements.p_to;
+    if (pf && !pf.closest("[hidden]") && pf.value && pt.value) {
+      const bad = pt.value <= pf.value || pf.value < "16:00" || pt.value > "23:00";
+      setErr(pt, bad); if (bad) { pt.nextElementSibling.textContent = "Время с 16:00 до 23:00, окончание позже начала"; ok = false; first = first || pt; }
+    }
+    const pg = form.elements.p_guests;
+    if (pg && !pg.closest("[hidden]") && pg.value) { const bad = !(+pg.value >= 1 && +pg.value <= 30); setErr(pg, bad); if (bad) { ok = false; first = first || pg; } }
     const tc = form.elements.to_contact;
     if (tc && tc.value.trim()) { const g = V.phone(tc.value) || V.email(tc.value); setErr(tc, !g); if (!g) { ok = false; first = first || tc; } }
     return { ok, first };

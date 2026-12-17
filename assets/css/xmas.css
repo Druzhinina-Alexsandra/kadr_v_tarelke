@@ -71,18 +71,50 @@
 
 /* ----- украшения по бокам плашек и отдельные элементы ----- */
 .xmas .acc-i,.xmas .plate,.xmas .week-box,.xmas .map-embed{overflow:visible;position:relative}
-.xm-side{position:absolute;top:50%;width:90px;height:52px;margin-top:-26px;pointer-events:none;z-index:2}
-.xm-side.l{left:-66px}.xm-side.r{right:-66px;transform:scaleX(-1)}
-.reviews .xm-side{top:0;margin-top:-18px}
-.xm-pair{width:100%;height:100%;overflow:visible;opacity:.9}
 .xm-lh{transform-box:fill-box;transform-origin:center;opacity:.5;animation:xm-glow2 3.4s ease-in-out infinite}
 .xm-lk{animation:xm-core 3.4s ease-in-out infinite}
 @keyframes xm-glow2{0%,100%{transform:scale(1.5);opacity:.7}50%{transform:scale(.55);opacity:.3}}
 .xm-one{width:52px;height:60px;opacity:.7}
-@media (max-width:999px){.xm-side{display:none}}
 @media (prefers-reduced-motion:reduce){
   .xm-lh,.xm-lk{animation:none!important}
   .xm-flag,.xm-h,.xm-k,.xm-tw,.xm-bank svg{animation:none!important}
   .xm-enter .xm-g{animation:none!important}
   .xm-snow,.xm-frost,.xm-bank{display:none!important}
 }
+
+/* ----- пушистые ветки на углах форм ----- */
+.xm-br{position:absolute;z-index:4;pointer-events:none;width:min(310px,78%);top:-58px}
+.xm-br.l{left:-34px}
+.xm-br.r{right:-34px;transform:scaleX(-1)}
+.xm-br.c{left:50%;transform:translateX(-50%);width:min(300px,86%);top:-56px}
+.xm-brsvg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px rgba(33,1,0,.25))}
+.xmas .three .tk{padding-top:84px!important}
+.xmas .pform,.xmas .q-form{position:relative}
+.xmas .pform{padding-top:76px}
+.xmas .q-form{padding-top:64px;margin-top:40px}
+@media (max-width:600px){.xm-br{width:min(190px,62%);top:-34px}.xm-br.c{width:min(210px,80%)}.xmas .three .tk{padding-top:56px!important}.xmas .pform,.xmas .q-form{padding-top:60px}}
+
+/* ----- тонкая веточка с лампочками вдоль плашек фильмов ----- */
+.xmas .film{position:relative}
+.xmas .film::before{content:"";position:absolute;left:14px;right:14px;top:-8px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 8H48' stroke='%236b4a2a' stroke-width='1.6'/%3E%3Cpath d='M3 8l5-6M3 8l5 6M12 8l5-6M12 8l5 6M21 8l5-6M21 8l5 6M30 8l5-6M30 8l5 6M39 8l5-6M39 8l5 6' stroke='%2355603f' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") repeat-x 0 0/48px 16px;pointer-events:none}
+.xmas .film::after{content:"";position:absolute;left:14px;right:14px;top:-8px;height:16px;pointer-events:none;
+  background:radial-gradient(circle at 8px 8px,#FECE79 0 2.2px,rgba(254,206,121,.55) 3px,transparent 7px),radial-gradient(circle at 30px 8px,#F4A58A 0 2.2px,rgba(244,165,138,.55) 3px,transparent 7px) repeat-x 0 0/48px 16px;animation:xm-ft 2.8s ease-in-out infinite}
+.xmas .film:nth-child(even)::after{animation-delay:-1.4s;background-position:20px 0}
+@keyframes xm-ft{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ----- вопросы: плюсики заменены разноцветными светящимися шарами ----- */
+.xmas .acc-i{--bc:#E6A341;--bc2:#8C0902}
+.xmas .acc-i:nth-child(6n+1){--bc:#C4322A}
+.xmas .acc-i:nth-child(6n+2){--bc:#E6A341}
+.xmas .acc-i:nth-child(6n+3){--bc:#4C7FB8}
+.xmas .acc-i:nth-child(6n+4){--bc:#6FA06A}
+.xmas .acc-i:nth-child(6n+5){--bc:#B26AC4}
+.xmas .acc-i:nth-child(6n){--bc:#F08A5D}
+.xmas .acc-i button::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;font-size:0;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85) 0 9%,transparent 22%),radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--bc) 75%,#fff) 0,var(--bc) 60%,color-mix(in srgb,var(--bc) 60%,#210100) 100%);
+  box-shadow:0 0 7px 1px var(--bc);animation:xm-bg 3s ease-in-out infinite;animation-delay:calc(var(--n,0)*-.6s);transition:transform .25s}
+.xmas .acc-i:nth-child(2n)  button::after{animation-delay:-1s}
+.xmas .acc-i:nth-child(3n)  button::after{animation-delay:-2s}
+.xmas .acc-i button[aria-expanded="true"]::after{transform:scale(1.18);outline:2px solid var(--gold);outline-offset:2px}
+@keyframes xm-bg{0%,100%{box-shadow:0 0 5px 0 color-mix(in srgb,var(--bc) 70%,transparent)}50%{box-shadow:0 0 15px 4px var(--bc)}}
+@media (prefers-reduced-motion:reduce){.xmas .acc-i button::after,.xmas .film::after{animation:none!important}}
